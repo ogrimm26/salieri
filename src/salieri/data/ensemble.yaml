@@ -1,0 +1,30 @@
+# Classical orchestra, modern instruments, Classical idiom (D7).
+# range: practical SOUNDING range (low, high) for idiomatic Classical writing,
+#        deliberately conservative; the checker flags notes outside it.
+# transposition: interval from WRITTEN to SOUNDING pitch (music21 notation), omit for C instruments.
+# m21: music21.instrument class name.
+# Score order is the order below.
+
+instruments:
+  Flute 1:       {m21: Flute,       clef: treble, range: [C4, A6]}
+  Flute 2:       {m21: Flute,       clef: treble, range: [C4, A6]}
+  Oboe 1:        {m21: Oboe,        clef: treble, range: [B-3, E6]}
+  Oboe 2:        {m21: Oboe,        clef: treble, range: [B-3, E6]}
+  Clarinet 1:    {m21: Clarinet,    clef: treble, range: [D3, F6], transposition: M-2, label: Clarinet in B♭ 1}
+  Clarinet 2:    {m21: Clarinet,    clef: treble, range: [D3, F6], transposition: M-2, label: Clarinet in B♭ 2}
+  Bassoon 1:     {m21: Bassoon,     clef: bass,   range: [B-1, C5]}
+  Bassoon 2:     {m21: Bassoon,     clef: bass,   range: [B-1, C5]}
+  Horn 1:        {m21: Horn,        clef: treble, range: [C3, F5], transposition: P-5, label: Horn in F 1}
+  Horn 2:        {m21: Horn,        clef: treble, range: [C2, C5], transposition: P-5, label: Horn in F 2}
+  Trumpet 1:     {m21: Trumpet,     clef: treble, range: [E3, B-5], transposition: M-2, label: Trumpet in B♭ 1}
+  Trumpet 2:     {m21: Trumpet,     clef: treble, range: [E3, G5],  transposition: M-2, label: Trumpet in B♭ 2}
+  Timpani:       {m21: Timpani,     clef: bass,   range: [D2, A3]}
+  Violin I:      {m21: Violin,      clef: treble, range: [G3, A6]}
+  Violin II:     {m21: Violin,      clef: treble, range: [G3, E6]}
+  Viola:         {m21: Viola,       clef: alto,   range: [C3, E6]}
+  Violoncello:   {m21: Violoncello, clef: bass,   range: [C2, A5]}
+  Contrabass:    {m21: Contrabass,  clef: bass,   range: [E1, G3],  transposition: P-8}
+
+# Per-piece variants (e.g. clarinet in A for sharp keys) are set in the directive file:
+#   ensemble_overrides:
+#     Clarinet 1: {transposition: m-3, label: Clarinet in A 1, range: [C#3, F6]}

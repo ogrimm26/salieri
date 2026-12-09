@@ -1,0 +1,46 @@
+# Draft interpretation of dictation_01.md. Cannot be executed while status is draft.
+# TBD bar numbers are resolved against source.musicxml in M1.
+piece: chopin_op9no1
+status: draft
+key: B- minor
+ensemble_overrides: {}
+
+sections:
+  - bars: [1, 5]
+    label: opening (B♭ minor)
+    gestures:
+      - {type: line, source: melody, to: [Clarinet 1], dynamic: p}
+      - {type: bass_pulse, every: 3.0, hold: true, to: [Contrabass], dynamic: pp}
+      - type: figuration
+        source: lh
+        split: {at: auto, below: Violoncello, above: Viola}
+        technique: con_sord
+        dynamic: pp
+
+  - bars: [6, TBD]
+    label: the D♭ shift — strings take over completely, light winds
+    gestures:
+      - {type: line, source: melody, to: [Violin I], dynamic: p}
+      - {type: line, source: melody, to: [Violin II], octave: -1, dynamic: p}   # default: violins in octaves
+      - {type: figuration, source: lh, split: {at: auto, below: Violoncello, above: Viola}, technique: con_sord, dynamic: pp}
+      - {type: bass_pulse, every: 3.0, hold: true, to: [Contrabass], dynamic: pp}
+      - {type: sustain_chords, to: [Clarinet 1, Clarinet 2, Bassoon 1], dynamic: pp}  # default: light wind support
+
+  - bars: [TBD, TBD]
+    label: the sad G♭/F♯-minor descent — winds lead, until F major
+    gestures:
+      - {type: line, source: melody, to: [Oboe 1], dynamic: p}                  # default: oboe for the plaintive colour
+      - {type: line, source: melody, to: [Bassoon 1], octave: -1, dynamic: p}   # default: bassoon an octave below
+      - {type: figuration, source: lh, split: {at: auto, below: Violoncello, above: Viola}, technique: con_sord, dynamic: pp}
+      - {type: bass_pulse, every: 3.0, hold: true, to: [Contrabass], dynamic: pp}
+
+  - bars: [TBD, TBD]
+    label: reprise — melody in the strings, bassoon pedal B♭/F
+    gestures:
+      - {type: line, source: melody, to: [Violin I], dynamic: p}
+      - {type: figuration, source: lh, split: {at: auto, below: Violoncello, above: Viola}, technique: con_sord, dynamic: pp}
+      - {type: bass_pulse, every: 3.0, hold: true, to: [Contrabass], dynamic: pp}
+      - type: pedal
+        to: [Bassoon 2]
+        pitches: {1: B-2, 5: F2}   # default register: soft-sustainable, not the lowest B♭1
+        dynamic: pp

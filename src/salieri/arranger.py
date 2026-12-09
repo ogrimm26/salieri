@@ -1,0 +1,193 @@
+"""Execute confirmed directives against a reading and build the orchestral score."""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+
+from music21 import articulations, chord, dynamics, expressions, layout, metadata, note, stream, tie
+
+from .checker import check_ranges
+from .directives import Directives, DirectiveError
+from .events import Event
+from .gestures import REALISERS
+from .reading import Reading, read_score
+
+TECHNIQUE_TEXT = {"con_sord": "con sord.", "pizz": "pizz.", "arco": "arco"}
+ARTICULATION_CLS = {"staccato": articulations.Staccato, "tenuto": articulations.Tenuto,
+                    "accent": articulations.Accent}
+FAMILIES = [("Flute", "Oboe", "Clarinet", "Bassoon"), ("Horn", "Trumpet"), ("Timpani",),
+            ("Violin", "Viola", "Violoncello", "Contrabass")]
+EPS = 1e-6
+
+
+@dataclass
+class Report:
+    piece: str
+    sections: list[dict] = field(default_factory=list)
+    conflicts: list[str] = field(default_factory=list)
+    range_problems: list[str] = field(default_factory=list)
+    reading_notes: list[str] = field(default_factory=list)
+
+    def markdown(self) -> str:
+        lines = [f"# Report — {self.piece}", ""]
+        if self.reading_notes:
+            lines += ["## Reading notes", *[f"- {n}" for n in self.reading_notes], ""]
+        lines += ["## Sections"]
+        for s in self.sections:
+            lines += [f"### Bars {s['bars']} — {s['label']}", *[f"- {x}" for x in s["log"]], ""]
+        lines += ["## Checker", "### Monophony conflicts (earlier note shortened)",
+                  *([f"- {c}" for c in self.conflicts] or ["- none"]), "",
+                  "### Range problems", *([f"- {p}" for p in self.range_problems] or ["- none"]), ""]
+        return "\n".join(lines)
+
+
+def _bar_of(reading: Reading):
+    def f(t):
+        for m in reading.measures:
+            if m.start - EPS <= t < m.end - EPS:
+                return m.number
+        return reading.measures[-1].number
+    return f
+
+
+def _merge_part(events: list[Event], inst: str, bar_of, conflicts: list[str]) -> list[Event]:
+    """One voice per instrument: same-onset events become chords; overlaps are truncated."""
+    out: list[Event] = []
+    for e in sorted(events, key=lambda e: e.offset):
+        if out and abs(out[-1].offset - e.offset) < EPS:
+            prev = out[-1]
+            names = {p.nameWithOctave for p in prev.pitches}
+            pitches = prev.pitches + tuple(p for p in e.pitches if p.nameWithOctave not in names)
+            if abs(prev.dur - e.dur) > EPS:
+                conflicts.append(f"{inst} bar {bar_of(e.offset)}: chord of unequal lengths, "
+                                 f"using the shorter")
+            out[-1] = Event(prev.offset, min(prev.dur, e.dur), pitches, {**e.marks, **prev.marks})
+        elif out and out[-1].end > e.offset + EPS:
+            conflicts.append(f"{inst} bar {bar_of(e.offset)}: overlap, earlier note shortened")
+            prev = out[-1]
+            out[-1] = Event(prev.offset, e.offset - prev.offset, prev.pitches, prev.marks)
+            out.append(e)
+        else:
+            out.append(e)
+    return out
+
+
+def _skeleton(src_part: stream.Part, spec) -> stream.Part:
+    part = stream.Part(id=spec.name)
+    part.insert(0, spec.make_instrument())
+    for i, m in enumerate(src_part.getElementsByClass(stream.Measure)):
+        nm = stream.Measure(number=m.number)
+        nm.paddingLeft = m.paddingLeft
+        if i == 0:
+            nm.insert(0, spec.make_clef())
+        for el in m.getElementsByClass(("TimeSignature", "KeySignature")):
+            nm.insert(0, copy.deepcopy(el))
+        part.append(nm)
+    return part
+
+
+def _fresh(p):
+    """Copy a pitch and clear accidental display flags so notation is recomputed per part."""
+    q = copy.deepcopy(p)
+    if q.accidental is not None:
+        q.accidental.displayStatus = None
+        q.accidental.displayType = "normal"
+    return q
+
+
+def _make(pitches, ql):
+    n = note.Note(_fresh(pitches[0])) if len(pitches) == 1 else \
+        chord.Chord([_fresh(p) for p in pitches])
+    n.quarterLength = ql
+    return n
+
+
+def _place(part: stream.Part, reading: Reading, events: list[Event]):
+    measures = list(part.getElementsByClass(stream.Measure))
+    info = {m.number: m for m in reading.measures}
+    filled: dict[int, list[tuple[float, float]]] = {m.number: [] for m in measures}
+    for e in events:
+        pieces = [(mi, max(e.offset, mi.start), min(e.end, mi.end)) for mi in reading.measures
+                  if mi.start < e.end - EPS and mi.end > e.offset + EPS]
+        for k, (mi, a, b) in enumerate(pieces):
+            m = next(x for x in measures if x.number == mi.number)
+            n = _make(e.pitches, b - a)
+            if len(pieces) > 1:
+                n.tie = tie.Tie("start" if k == 0 else "stop" if k == len(pieces) - 1 else "continue")
+            local = a - mi.start
+            if k == 0:
+                if "dynamic" in e.marks:
+                    m.insert(local, dynamics.Dynamic(e.marks["dynamic"]))
+                if "technique" in e.marks:
+                    m.insert(local, expressions.TextExpression(TECHNIQUE_TEXT[e.marks["technique"]]))
+                if "articulation" in e.marks:
+                    n.articulations.append(ARTICULATION_CLS[e.marks["articulation"]]())
+            m.insert(local, n)
+            filled[mi.number].append((local, b - a))
+    for m in measures:
+        mi = info[m.number]
+        length = mi.end - mi.start
+        spans = sorted(filled[m.number])
+        if not spans:
+            r = note.Rest(quarterLength=length)
+            r.fullMeasure = True
+            m.insert(0, r)
+            continue
+        t = 0.0
+        for a, d in spans:
+            if a > t + EPS:
+                m.insert(t, note.Rest(quarterLength=a - t))
+            t = max(t, a + d)
+        if t < length - EPS:
+            m.insert(t, note.Rest(quarterLength=length - t))
+    # measures were appended while empty, so fix their offsets now that they have content
+    for m in measures:
+        part.setElementOffset(m, info[m.number].start)
+    part.coreElementsChanged()
+
+
+def arrange(source, directives: Directives, reading: Reading | None = None,
+            title: str | None = None) -> tuple[stream.Score, Report]:
+    """Return (score at sounding pitch, report). `source` is a path or a music21 Score."""
+    if not directives.executable:
+        raise DirectiveError("directives are not executable: status must be 'confirmed' and "
+                             "all bars must be integers")
+    from music21 import converter
+    score_in = converter.parse(str(source)) if not isinstance(source, stream.Score) else source
+    reading = reading or read_score(score_in)
+    bar_of = _bar_of(reading)
+    report = Report(directives.piece, reading_notes=list(reading.notes))
+    material: dict[str, list[Event]] = {}
+    for s in directives.sections:
+        start, end = reading.bar_span(s.first, s.last)
+        log = []
+        for g in s.gestures:
+            out, glog = REALISERS[g["type"]](g, start, end, reading, directives.key,
+                                             directives.ensemble)
+            log += glog
+            for inst, ev in out.items():
+                material.setdefault(inst, []).extend(ev)
+        report.sections.append({"bars": f"{s.first}–{s.last if s.last is not None else 'end'}",
+                                "label": s.label, "log": log})
+    for inst in material:
+        material[inst] = _merge_part(material[inst], inst, bar_of, report.conflicts)
+    report.range_problems = check_ranges(material, directives.ensemble, bar_of)
+
+    src_part = list(score_in.parts)[0]
+    out = stream.Score()
+    out.insert(0, metadata.Metadata(title=title or directives.piece, composer="arr. Salieri"))
+    parts = {}
+    for name in directives.ensemble:
+        if name not in material:
+            continue
+        p = _skeleton(src_part, directives.ensemble[name])
+        _place(p, reading, material[name])
+        p.atSoundingPitch = True
+        parts[name] = p
+        out.insert(0, p)
+    for fam in FAMILIES:
+        grp = [p for n, p in parts.items() if directives.ensemble[n].m21.startswith(fam)]
+        if grp:
+            out.insert(0, layout.StaffGroup(grp, symbol="bracket", barTogether=True))
+    out.atSoundingPitch = True
+    return out, report
