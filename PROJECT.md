@@ -5,7 +5,7 @@
 > human supplies the musical ideas and the AI executes them as a musically intelligent
 > orchestrator.
 
-Status: **M2 done; v02 (Chopin's markings) delivered; M3 (previews) in progress** — see [Milestones](#milestones). Settled choices live in
+Status: **M3 (previews) done — audio + changed-bars images; next: M4 round-trip** — see [Milestones](#milestones). Settled choices live in
 [`docs/DECISIONS.md`](docs/DECISIONS.md); this file is the plan.
 
 ---
@@ -75,7 +75,8 @@ Salieri adds there is flagged.
 ### Playback
 
 - **Workspace previews** (phone): a free SFZ library rendered on Linux — first choice
-  Sonatina Symphonic Orchestra, fallback VSCO 2 CE. Rough but usable for texture and balance. (M3)
+  Sonatina Symphonic Orchestra, fallback VSCO 2 CE. Rough but usable for texture and balance. (M3: done with SSO;
+  the sampler is ours — see D24 — and VSCO is not needed so far.)
 - **Serious listening** (PC): open the MusicXML in MuseScore; Muse Sounds reads dynamics and
   articulations from the score; BBC SO Discover (VST3, Win/Mac) likely needs manual expression
   work. Try both on test case 1 and keep the better one.
@@ -135,7 +136,9 @@ A strict period-instrument mode (natural horns/trumpets) is a later option.
 | `gestures` | realisers: one function per gesture type, producing timed notes for instruments |
 | `arranger` | build the orchestral score skeleton from the source and place realised material |
 | `checker` | ranges, monophony conflicts, (later) balance and voice-leading checks |
-| `render` | score pages (Verovio → PNG), audio previews (M3) |
+| `render` | score pages (Verovio → PNG); changed-bars excerpts, additions in red |
+| `diff` | bar-by-bar changes between two versions (notes, dynamics, hairpins, slurs, words) |
+| `audio` | MP3 previews: a small SFZ sampler over Sonatina Symphonic Orchestra, expression from the score's dynamics and hairpins |
 | `cli` | `salieri read`, `salieri arrange`, `salieri render` |
 
 Principle: **Claude plans, code executes.** Mechanical gestures (pulses, pedals, sustained
@@ -158,7 +161,7 @@ No dates: this is a passion project. Each milestone ends in something you can op
 - **M0 — Scaffold** ✅ repo, docs, conventions, gesture spec, core package with tests.
 - **M1 — Test case 1 in** ✅ Chopin MusicXML supplied; bar numbers verified; `reading.yaml` reviewed and corrected.
 - **M2 — First real round** ✅ directives for Chopin confirmed and executed; v01 score + report; v02 with Chopin's own markings driving each part's expression.
-- **M3 — Previews**: SFZ audio rendering in the workspace; short-score / changed-bars views for phone.
+- **M3 — Previews** ✅ SFZ audio rendering in the workspace (`salieri audio`, Sonatina Symphonic Orchestra through our own sampler); changed-bars views for phone (`salieri changes`).
 - **M4 — Round-trip**: re-ingest your edited MusicXML, diff against vNN, keep your edits in later rounds.
 - **M5 — Conversation protocol**: dictation → read-back → directives formalised; packaged as a skill.
 - **M6 — Test case 2**: Pathétique; new gestures (tremolo, staccato winds, timpani strokes, tutti *sf*).

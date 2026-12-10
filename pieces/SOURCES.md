@@ -8,3 +8,9 @@
 
 Bar numbering follows the sources: Chopin's upbeat is bar 0 (bar 19 = *sotto voce*);
 Beethoven's Allegro starts at bar 11.
+
+## Sample library (audio previews only)
+
+| Library | Where | Licence | Use |
+|---|---|---|---|
+| Sonatina Symphonic Orchestra | `github.com/peastman/sso` (cloned to `~/.cache/salieri/`, not in this repo) | CC Sampling Plus 1.0 | rendering `vNN.mp3` previews with `salieri audio` |

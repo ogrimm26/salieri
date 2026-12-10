@@ -10,6 +10,7 @@ Scope: opening to the reprise (about bars 1–13).
 | `directives_01.yaml` | ✅ confirmed 2026-12-10 |
 | `v01.*` | ✅ round 1: bars 0–12 — score, MIDI, report, page previews |
 | `v02.*` | ✅ round 1 again, same directives, with Chopin's dynamics, hairpins, slurs and words shaping every part; `v02_changes.md` = what changed from v01 |
+| `v01.mp3`, `v02.mp3` | audio previews (SSO, ♩ = 92 — a Larghetto pace near common recordings; the Mutopia file's MIDI tempo is 116); `v02_changes_b*.png` = changed bars v01 → v02, additions in red |
 | `lilypond/` | Mutopia `.ly` (CC BY-SA 2.5) and the LilyPond event dump the source and its markings are built from |
 
 Landmarks from the score (upbeat = bar 0): B♭ minor bars 0–4; D♭ major bar 5; G♭ minor from

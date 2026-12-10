@@ -27,5 +27,14 @@ pip install -e .            # or: pip install --break-system-packages -e .
 salieri read  pieces/<p>/source.musicxml -o pieces/<p>/reading.yaml
 salieri arrange pieces/<p>/source.musicxml pieces/<p>/directives_NN.yaml -o pieces/<p>/vNN
 salieri render pieces/<p>/vNN.musicxml
+salieri changes pieces/<p>/vMM.musicxml pieces/<p>/vNN.musicxml -o pieces/<p>/vNN_changes   # phone images
+salieri audio pieces/<p>/vNN.musicxml --tempo 92                                            # vNN.mp3
 pytest
+```
+
+Audio needs Sonatina Symphonic Orchestra (not in the repo, 2.6 GB):
+
+```
+git clone --depth 1 https://github.com/peastman/sso ~/.cache/salieri/sso-repo
+ln -s "$HOME/.cache/salieri/sso-repo/Sonatina Symphonic Orchestra" ~/.cache/salieri/sso
 ```
