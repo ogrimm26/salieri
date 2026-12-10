@@ -23,6 +23,7 @@ from music21.common.numberTools import opFrac
 from fractions import Fraction
 
 from .events import Event
+from .marks import Marks, read_marks
 
 
 @dataclass
@@ -56,6 +57,7 @@ class Reading:
     time_signature: object
     window: float
     notes: list[str] = field(default_factory=list)   # warnings for the user
+    marks: Marks = field(default_factory=Marks)      # the composer's dynamics, hairpins, ...
 
     def position(self, pos, edge: str) -> float:
         """Absolute offset of a bar position.
@@ -188,8 +190,15 @@ def _harmony(lh_events: list[Event], rh_events: list[Event], start: float, end: 
     return wins
 
 
-def read_score(source, rh: int = 0, lh: int = -1, window: float | None = None) -> Reading:
-    """Read a piano score (path or music21 Score). rh/lh index score.parts."""
+def read_score(source, rh: int = 0, lh: int = -1, window: float | None = None,
+               marks: Marks | None = None) -> Reading:
+    """Read a piano score (path or music21 Score). rh/lh index score.parts.
+
+    The composer's markings are read from the MusicXML when `source` is a path (or passed in
+    as `marks`); a Score object alone carries none.
+    """
+    if marks is None:
+        marks = read_marks(source) if isinstance(source, (str, Path)) else Marks()
     score = converter.parse(str(source)) if isinstance(source, (str, Path)) else source
     parts = list(score.parts)
     if len(parts) < 2:
@@ -213,7 +222,38 @@ def read_score(source, rh: int = 0, lh: int = -1, window: float | None = None) -
              "rh": rh_ev}
     harmony = _harmony(lh_ev, rh_ev, measures[0].start, measures[-1].end, win)
     key = score.analyze("key")
-    return Reading(measures, lines, harmony, key, ts, win, notes)
+    if len(marks):
+        notes.append(f"markings: {len(marks.dynamics)} dynamics, {len(marks.hairpins)} hairpins, "
+                     f"{len(marks.slurs)} slurs, {len(marks.pedal)} pedal marks, "
+                     f"{len(marks.texts)} text marks")
+    return Reading(measures, lines, harmony, key, ts, win, notes, marks)
+
+
+def _beat(x, m) -> str:
+    """Offset inside bar m as an exact quarter-note string ('3', '9/2', '25/11')."""
+    return str(Fraction(x - m.start).limit_denominator(10**6))
+
+
+def _bar_marks(marks: Marks, m: MeasureInfo) -> dict:
+    """The composer's markings that start in bar m, compactly (beat offsets in quarters)."""
+    mk = marks.in_span(m.start, m.end)
+    out = {}
+    starts = lambda xs: [x for x in xs if m.start <= x.start < m.end]
+    if mk.dynamics:
+        out["dynamics"] = [f"{d.text} @{_beat(d.offset, m)} {d.staff}" for d in mk.dynamics]
+    hp = starts(mk.hairpins)
+    if hp:
+        out["hairpins"] = [f"{'<' if h.kind == 'cresc' else '>'} {_beat(h.start, m)}..{_beat(h.end, m)}"
+                           f" {h.staff}" for h in hp]
+    if mk.texts:
+        out["texts"] = [f"{x.text} @{_beat(x.offset, m)} {x.staff}" for x in mk.texts]
+    sl = [s for s in starts(mk.slurs) if s.end > s.start]
+    if sl:
+        out["slurs"] = [f"{_beat(s.start, m)}..{_beat(s.end, m)} {s.staff}" for s in sl]
+    pd = starts(mk.pedal)
+    if pd:
+        out["pedal"] = [f"{_beat(s.start, m)}..{_beat(s.end, m)}" for s in pd]
+    return out
 
 
 def reading_to_yaml(r: Reading, path: str | Path | None = None) -> str:
@@ -230,6 +270,7 @@ def reading_to_yaml(r: Reading, path: str | Path | None = None) -> str:
                          "chord": w.name} for w in wins],
             "melody": " ".join(e.pitches[0].nameWithOctave for e in mel),
         })
+        bars[-1].update(_bar_marks(r.marks, m))
     doc = {"key_estimate": str(r.key), "time_signature": r.time_signature.ratioString
            if r.time_signature else None, "harmony_window": r.window,
            "notes": r.notes, "landmarks": {}, "bars": bars}

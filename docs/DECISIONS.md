@@ -45,3 +45,4 @@ entry that supersedes it, not by editing the old one.
 | C6 | 2026-12-10 | Chopin: bar-11 run played by Violin I **an octave lower** (top F6). | Read-back 01. |
 | C7 | 2026-12-10 | Chopin: bassoon pedal **moves to F** under the F⁷ chords of bars 9 and 11. | Read-back 01. |
 | C8 | 2026-12-10 | Chopin round 1 **ends at bar 12**. | Read-back 01. |
+| D23 | 2026-12-10 | **The composer's markings are part of the source** (dynamics, hairpins, slurs, pedal, text marks) and **drive each part's expression**: lead at the composer's level, accompaniment one level below (CONVENTIONS §1, §7). | User, M2 feedback: colour and dynamics have a long way to go; Chopin's own markings are the starting point. |

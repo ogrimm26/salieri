@@ -128,7 +128,9 @@ A strict period-instrument mode (natural horns/trumpets) is a later option.
 |---|---|
 | `io` | load MusicXML/MIDI, write MusicXML at written pitch (spelling-preserving transposition) and MIDI at concert pitch |
 | `ensemble` | instruments, ranges, transpositions, clefs from `ensemble.yaml` |
-| `reading` | harmony windows, lines, figuration layer → `reading.yaml` |
+| `reading` | harmony windows, lines, figuration layer, the composer's markings → `reading.yaml` |
+| `marks` | the composer's dynamics, hairpins, slurs, pedal, text marks, read from the MusicXML |
+| `expression` | per-part dynamics, hairpins, slurs and words shaped from the composer's markings (CONVENTIONS §1, §7) |
 | `directives` | load + validate directive YAML |
 | `gestures` | realisers: one function per gesture type, producing timed notes for instruments |
 | `arranger` | build the orchestral score skeleton from the source and place realised material |

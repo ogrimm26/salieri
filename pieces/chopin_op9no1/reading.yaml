@@ -3,6 +3,7 @@ time_signature: 6/4
 harmony_window: 3.0
 notes:
 - 10 grace note(s) skipped in v0 reading
+- 'markings: 28 dynamics, 35 hairpins, 255 slurs, 138 pedal marks, 33 text marks'
 landmarks: {}
 bars:
 - bar: 0
@@ -12,6 +13,12 @@ bars:
     bass: G-5
     chord: Gb-major-minor diminished pentachord
   melody: B-5 C6 D-6 A5 B-5 G-5
+  dynamics:
+  - p @0 rh
+  texts:
+  - espress. @0 rh
+  slurs:
+  - 0..4 rh
 - bar: 1
   harmony:
   - beat_offset: 0.0
@@ -23,6 +30,17 @@ bars:
     bass: B-2
     chord: F-tritone quartal tetrachord
   melody: F5 F5 F5 F5 G-5 F5 E-5 C5
+  hairpins:
+  - < 0..3 rh
+  - '> 4..11/2 rh'
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 lh
+  - 4..6 rh
+  pedal:
+  - 0..2
+  - 3..11/2
 - bar: 2
   harmony:
   - beat_offset: 0.0
@@ -34,6 +52,16 @@ bars:
     bass: B-2
     chord: Bb-minor triad
   melody: D-5 B-4 B-5 C6 D-6 A5 B-5 A5 G#5 A5 C6 B-5 G-5
+  hairpins:
+  - '> 0..2 rh'
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 3
   harmony:
   - beat_offset: 0.0
@@ -45,6 +73,13 @@ bars:
     bass: B-2
     chord: F-tritone quartal tetrachord
   melody: F5 G-5 E5 F5 B-5 A5 A-5 G5 G-5 F5 E5 E-5 D5 D-5 C5 D-5 C5 B4 C5 F5 E5 E-5
+  slurs:
+  - 0..3 lh
+  - 0..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 4
   harmony:
   - beat_offset: 0.0
@@ -56,6 +91,15 @@ bars:
     bass: B-2
     chord: Bb-minor triad
   melody: D-5 B-4 B-5 B-5 B-5
+  hairpins:
+  - < 3..5 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..11/2
 - bar: 5
   harmony:
   - beat_offset: 0.0
@@ -66,7 +110,18 @@ bars:
     root: G-
     bass: G-2
     chord: Gb-major triad
-  melody: A-5 D-5 B-4 C5 D-5 G-5
+  melody: A-5 G-5
+  dynamics:
+  - fz p @0 rh
+  hairpins:
+  - < 4..11/2 rh
+  slurs:
+  - 0..3 lh
+  - 0..9 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 6
   harmony:
   - beat_offset: 0.0
@@ -78,6 +133,15 @@ bars:
     bass: G-2
     chord: Gb-minor triad
   melody: F5 E-5 F5 E-5 D-5 B--4
+  hairpins:
+  - '> 4..11/2 rh'
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  - 3..8 rh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 7
   harmony:
   - beat_offset: 0.0
@@ -89,6 +153,15 @@ bars:
     bass: G-2
     chord: C-diminished minor-ninth chord
   melody: A-4 D-5 E-5 F5 E-5 D-5 E-5
+  texts:
+  - smorz. @3 rh
+  slurs:
+  - 0..3 lh
+  - 2..9 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..5
 - bar: 8
   harmony:
   - beat_offset: 0.0
@@ -100,6 +173,18 @@ bars:
     bass: B-2
     chord: Bb-minor triad
   melody: F5 B-5 C6 D-6 A5 B-5 G-5
+  dynamics:
+  - p @3 rh
+  hairpins:
+  - '> 3..11/2 rh'
+  slurs:
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  - 5..11/2 rh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 9
   harmony:
   - beat_offset: 0.0
@@ -111,6 +196,17 @@ bars:
     bass: B-2
     chord: F-tritone quartal tetrachord
   melody: F5 F5 F5 F5 G-5 F5 E-5 C5
+  hairpins:
+  - < 0..2 rh
+  - '> 4..11/2 rh'
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..2
+  - 3..11/2
 - bar: 10
   harmony:
   - beat_offset: 0.0
@@ -122,6 +218,16 @@ bars:
     bass: B-2
     chord: Bb-minor triad
   melody: D-5 B-4 B-5 C6 D-6 A5 B-5 A5 G#5 A5 C6 B-5 G-5
+  hairpins:
+  - < 48/11..6 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 11
   harmony:
   - beat_offset: 0.0
@@ -133,6 +239,18 @@ bars:
     bass: B-2
     chord: F-tritone quartal tetrachord
   melody: F5 F7 E7 E-7 D-7 C7 B-6 G-6 F6 E6 E-6 D-6 C6 B-5 A5 G-5 F5 C5
+  hairpins:
+  - '> 0..4 rh'
+  - '> 5..17/3 rh'
+  texts:
+  - legatissimo @0 rh
+  slurs:
+  - 0..3 lh
+  - 1/3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 12
   harmony:
   - beat_offset: 0.0
@@ -144,6 +262,16 @@ bars:
     bass: B-2
     chord: Bb-minor triad
   melody: D-5 B-4 B-5 B-5 B-5
+  hairpins:
+  - '> 0..2 rh'
+  - < 3..5 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..11/2
 - bar: 13
   harmony:
   - beat_offset: 0.0
@@ -155,6 +283,14 @@ bars:
     bass: E-3
     chord: Eb-minor triad
   melody: B-5 D5 E-5 D5 E-5 G-5 F5
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..2
+  - 3..11/2
 - bar: 14
   harmony:
   - beat_offset: 0.0
@@ -166,6 +302,18 @@ bars:
     bass: F3
     chord: F-dominant seventh chord
   melody: F5 E5 F5 E5 F5 G5 A5 B-5 C6
+  hairpins:
+  - '> 0..2 rh'
+  - < 3..39/7 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..24/7 rh
+  - 3..6 lh
+  - 3..9 rh
+  pedal:
+  - 0..2
+  - 3..11/2
 - bar: 15
   harmony:
   - beat_offset: 0.0
@@ -177,6 +325,18 @@ bars:
     bass: F2
     chord: F-tritone quartal tetrachord
   melody: D-6 B-5 G-5 B-4 D-5 C5
+  dynamics:
+  - f @0 rh
+  texts:
+  - appassionato @0 rh
+  slurs:
+  - 0..3 lh
+  - 2..3 rh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..2
+  - 3..5
 - bar: 16
   harmony:
   - beat_offset: 0.0
@@ -188,6 +348,17 @@ bars:
     bass: F2
     chord: F-tritone quartal tetrachord
   melody: F6 D-6 B-5 G-5 B-4 D-5 C5
+  texts:
+  - cresc. @0 rh
+  slurs:
+  - 0..3/2 rh
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..2
+  - 3..5
 - bar: 17
   harmony:
   - beat_offset: 0.0
@@ -199,6 +370,18 @@ bars:
     bass: E-3
     chord: Cb-all-interval tetrachord
   melody: D-7 B-6 G-6 D-6 B-5 B-4 C-5 A4
+  dynamics:
+  - p @5 rh
+  texts:
+  - con forza @0 rh
+  slurs:
+  - 0..1 rh
+  - 0..3 lh
+  - 3..5 lh
+  - 3..9 rh
+  pedal:
+  - 0..2
+  - 3..9/2
 - bar: 18
   harmony:
   - beat_offset: 0.0
@@ -210,6 +393,14 @@ bars:
     bass: E-2
     chord: Bb-perfect-fourth minor tetrachord
   melody: B-4
+  hairpins:
+  - < 0..5/2 lh
+  texts:
+  - smorz. @3 lh
+  slurs:
+  - 0..6 lh
+  pedal:
+  - 0..5
 - bar: 19
   harmony:
   - beat_offset: 0.0
@@ -221,6 +412,17 @@ bars:
     bass: D-2
     chord: Db-tritone-fourth
   melody: F5 F-5
+  dynamics:
+  - pp @0 rh
+  texts:
+  - sotto voce @0 rh
+  slurs:
+  - 0..3 lh
+  - 0..24 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 20
   harmony:
   - beat_offset: 0.0
@@ -232,6 +434,12 @@ bars:
     bass: D-2
     chord: Ab-tritone quartal tetrachord
   melody: E-5 F5 E-5 C5 B-4 A-4
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 21
   harmony:
   - beat_offset: 0.0
@@ -243,6 +451,14 @@ bars:
     bass: D-2
     chord: Ab-tritone quartal tetrachord
   melody: B-4 C5 D-5 E-5
+  hairpins:
+  - < 0..4 rh
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 22
   harmony:
   - beat_offset: 0.0
@@ -254,6 +470,14 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: F5 G-5 B-5 A-5 F5
+  hairpins:
+  - '> 1..3 rh'
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..17/2
 - bar: 23
   harmony:
   - beat_offset: 0.0
@@ -265,6 +489,14 @@ bars:
     bass: C#2
     chord: A-incomplete dominant-seventh chord
   melody: F5 E5
+  texts:
+  - poco rallent. @0 rh
+  slurs:
+  - 0..3 lh
+  - 0..12 rh
+  - 3..6 lh
+  pedal:
+  - 3..11/2
 - bar: 24
   harmony:
   - beat_offset: 0.0
@@ -276,6 +508,14 @@ bars:
     bass: D2
     chord: Perfect Fourth with octave doublings above D
   melody: D5 E5 D5 A4 B4
+  dynamics:
+  - ppp @0 rh
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 25
   harmony:
   - beat_offset: 0.0
@@ -287,6 +527,18 @@ bars:
     bass: G2
     chord: C#-diminished seventh chord
   melody: D5 E5 D5 A4 B-4
+  dynamics:
+  - f @3 rh
+  texts:
+  - a tempo @3 rh
+  slurs:
+  - 0..3 lh
+  - 0..6 rh
+  - 3..6 lh
+  - 3..12 rh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 26
   harmony:
   - beat_offset: 0.0
@@ -298,6 +550,14 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: C5 D-5
+  texts:
+  - cresc. @0 rh
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 27
   harmony:
   - beat_offset: 0.0
@@ -309,6 +569,15 @@ bars:
     bass: D-2
     chord: Db-tritone-fourth
   melody: F5 F-5
+  dynamics:
+  - p @0 rh
+  slurs:
+  - 0..3 lh
+  - 0..24 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 28
   harmony:
   - beat_offset: 0.0
@@ -320,6 +589,12 @@ bars:
     bass: D-2
     chord: Ab-tritone quartal tetrachord
   melody: E-5 F5 E-5 C5 B-4 A-4
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 29
   harmony:
   - beat_offset: 0.0
@@ -331,6 +606,14 @@ bars:
     bass: D-2
     chord: Ab-tritone quartal tetrachord
   melody: B-4 C5 D-5 E-5
+  hairpins:
+  - < 0..13/2 rh
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 30
   harmony:
   - beat_offset: 0.0
@@ -342,6 +625,16 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: F5 G-5 B-5 A-5 F5
+  hairpins:
+  - '> 1/2..3 rh'
+  slurs:
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..17/2
 - bar: 31
   harmony:
   - beat_offset: 0.0
@@ -353,6 +646,14 @@ bars:
     bass: C#2
     chord: A-incomplete dominant-seventh chord
   melody: F5 E5
+  texts:
+  - poco rallent. @0 rh
+  slurs:
+  - 0..3 lh
+  - 0..12 rh
+  - 3..6 lh
+  pedal:
+  - 3..11/2
 - bar: 32
   harmony:
   - beat_offset: 0.0
@@ -364,6 +665,14 @@ bars:
     bass: D2
     chord: Perfect Fourth with octave doublings above D
   melody: D5 E5 D5 A4 B4
+  dynamics:
+  - ppp @0 rh
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 33
   harmony:
   - beat_offset: 0.0
@@ -375,6 +684,16 @@ bars:
     bass: G2
     chord: C#-diminished seventh chord
   melody: D5 E5 D5 A4 B-4
+  texts:
+  - a tempo @3 rh
+  slurs:
+  - 0..3 lh
+  - 0..6 rh
+  - 3..6 lh
+  - 3..12 rh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 34
   harmony:
   - beat_offset: 0.0
@@ -386,6 +705,12 @@ bars:
     bass: D-2
     chord: Bb-incomplete minor-seventh chord
   melody: C5 D-5
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..2
+  - 3..11/2
 - bar: 35
   harmony:
   - beat_offset: 0.0
@@ -397,6 +722,17 @@ bars:
     bass: A-2
     chord: Bb-dominant seventh chord
   melody: E-5 F5
+  dynamics:
+  - f @0 rh
+  texts:
+  - poco stretto @0 rh
+  slurs:
+  - 0..3 lh
+  - 0..9 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 36
   harmony:
   - beat_offset: 0.0
@@ -408,6 +744,16 @@ bars:
     bass: G-2
     chord: Ab-dominant seventh chord
   melody: G-5 F5 G-5 A-5 B-5 B-5 E-5 A-5
+  hairpins:
+  - < 1..5/2 rh
+  - '> 3..4 rh'
+  slurs:
+  - 0..3 lh
+  - 3..5 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..5
 - bar: 37
   harmony:
   - beat_offset: 0.0
@@ -419,6 +765,17 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: B-5 A-5 G-5 F5 F5 G-5 F5 E-5 D-5
+  hairpins:
+  - '> 1..5/2 rh'
+  - '> 4..11/2 rh'
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 38
   harmony:
   - beat_offset: 0.0
@@ -430,6 +787,17 @@ bars:
     bass: D-2
     chord: Ab-Roma (Gypsy) pentachord
   melody: E-5 E5
+  dynamics:
+  - fz p @0 rh
+  hairpins:
+  - < 4..5 rh
+  slurs:
+  - 0..3 lh
+  - 0..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..5
 - bar: 39
   harmony:
   - beat_offset: 0.0
@@ -441,6 +809,15 @@ bars:
     bass: C#2
     chord: A-incomplete dominant-seventh chord
   melody: F5 E5
+  texts:
+  - poco rallent. @0 rh
+  slurs:
+  - 0..3 lh
+  - 0..12 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 40
   harmony:
   - beat_offset: 0.0
@@ -452,6 +829,14 @@ bars:
     bass: D2
     chord: Perfect Fourth with octave doublings above D
   melody: D5 E5 D5 A4 B4
+  dynamics:
+  - ppp @0 rh
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 41
   harmony:
   - beat_offset: 0.0
@@ -463,6 +848,18 @@ bars:
     bass: G2
     chord: C#-diminished seventh chord
   melody: D5 E5 D5 A4 B-4
+  dynamics:
+  - f @3 rh
+  texts:
+  - a tempo @3 rh
+  slurs:
+  - 0..3 lh
+  - 0..6 rh
+  - 3..6 lh
+  - 3..12 rh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 42
   harmony:
   - beat_offset: 0.0
@@ -474,6 +871,12 @@ bars:
     bass: D-2
     chord: Bb-incomplete minor-seventh chord
   melody: C5 D-5
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 43
   harmony:
   - beat_offset: 0.0
@@ -485,6 +888,17 @@ bars:
     bass: A-2
     chord: Bb-dominant seventh chord
   melody: E-5 F5
+  dynamics:
+  - f @0 rh
+  texts:
+  - poco stretto @0 rh
+  slurs:
+  - 0..3 lh
+  - 0..9 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 44
   harmony:
   - beat_offset: 0.0
@@ -496,6 +910,16 @@ bars:
     bass: G-2
     chord: Ab-dominant seventh chord
   melody: G-5 F5 G-5 A-5 B-5 B-5 E-5 A-5
+  hairpins:
+  - < 1..5/2 rh
+  - '> 3..4 rh'
+  slurs:
+  - 0..3 lh
+  - 3..5 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..5
 - bar: 45
   harmony:
   - beat_offset: 0.0
@@ -507,6 +931,17 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: B-5 A-5 G-5 F5 F5 G-5 F5 E-5 D-5
+  hairpins:
+  - '> 1..5/2 rh'
+  - '> 4..11/2 rh'
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 46
   harmony:
   - beat_offset: 0.0
@@ -518,6 +953,17 @@ bars:
     bass: D-2
     chord: Ab-Roma (Gypsy) pentachord
   melody: E-5 E5
+  dynamics:
+  - fz p @0 rh
+  hairpins:
+  - < 4..5 rh
+  slurs:
+  - 0..3 lh
+  - 0..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..5
 - bar: 47
   harmony:
   - beat_offset: 0.0
@@ -529,6 +975,15 @@ bars:
     bass: C#2
     chord: A-incomplete dominant-seventh chord
   melody: F5 E5
+  texts:
+  - poco rallent. @0 rh
+  slurs:
+  - 0..3 lh
+  - 0..12 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 48
   harmony:
   - beat_offset: 0.0
@@ -540,6 +995,14 @@ bars:
     bass: D2
     chord: Perfect Fourth with octave doublings above D
   melody: D5 E5 D5 A4 B4
+  dynamics:
+  - ppp @0 rh
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 49
   harmony:
   - beat_offset: 0.0
@@ -551,6 +1014,18 @@ bars:
     bass: G2
     chord: C#-diminished seventh chord
   melody: D5 E5 D5 A4 B-4
+  dynamics:
+  - f @3 rh
+  texts:
+  - a tempo @3 rh
+  slurs:
+  - 0..3 lh
+  - 0..6 rh
+  - 3..6 lh
+  - 3..12 rh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 50
   harmony:
   - beat_offset: 0.0
@@ -562,6 +1037,12 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: C5 D-5
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..2
+  - 3..11/2
 - bar: 51
   harmony:
   - beat_offset: 0.0
@@ -573,6 +1054,15 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: F5 E-5 F5 E-5 D-5
+  dynamics:
+  - ff @0 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..11/2
 - bar: 52
   harmony:
   - beat_offset: 0.0
@@ -584,6 +1074,12 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: A-5 B-5 A-5 B-5 A-5
+  slurs:
+  - 0..3 lh
+  - 0..9/2 rh
+  - 3..6 lh
+  pedal:
+  - 0..11/2
 - bar: 53
   harmony:
   - beat_offset: 0.0
@@ -594,7 +1090,14 @@ bars:
     root: D-
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
-  melody: F5 E-5 F5 E-5 C-5 D-5
+  melody: F5 E-5 F5 E-5 D-5
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..11/2
 - bar: 54
   harmony:
   - beat_offset: 0.0
@@ -606,6 +1109,12 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: A-5 B-5 A-5 B-5 A-5 B-5 A-5
+  slurs:
+  - 0..3 lh
+  - 0..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..11/2
 - bar: 55
   harmony:
   - beat_offset: 0.0
@@ -617,6 +1126,15 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: F6 E-6 C-6 A-5 F5 G-5
+  texts:
+  - con forza @0 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 lh
+  - 3..12 rh
+  pedal:
+  - 0..5
 - bar: 56
   harmony:
   - beat_offset: 0.0
@@ -628,6 +1146,12 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: B-5 A-5
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 57
   harmony:
   - beat_offset: 0.0
@@ -639,6 +1163,15 @@ bars:
     bass: D-2
     chord: Perfect Fifth with octave doublings above Db
   melody: F5 E-5 C-5 A-4 F4 G-4
+  dynamics:
+  - pp @0 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 lh
+  - 3..12 rh
+  pedal:
+  - 0..5
 - bar: 58
   harmony:
   - beat_offset: 0.0
@@ -650,6 +1183,12 @@ bars:
     bass: A-2
     chord: Perfect Fourth with octave doublings above Ab
   melody: B-4 A-4
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..35/2
 - bar: 59
   harmony:
   - beat_offset: 0.0
@@ -661,6 +1200,9 @@ bars:
     bass: A-2
     chord: Perfect Fourth with octave doublings above Ab
   melody: ''
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
 - bar: 60
   harmony:
   - beat_offset: 0.0
@@ -683,6 +1225,15 @@ bars:
     bass: A-2
     chord: Perfect Fourth with octave doublings above Ab
   melody: F5 E-5 F5 E-5 D-5
+  dynamics:
+  - ppp @0 rh
+  texts:
+  - legatissimo @0 rh
+  slurs:
+  - 0..3 rh
+  - 3..6 rh
+  pedal:
+  - 0..38
 - bar: 62
   harmony:
   - beat_offset: 0.0
@@ -694,6 +1245,8 @@ bars:
     bass: A-2
     chord: Perfect Fourth with octave doublings above Ab
   melody: A-5 B-5 A-5 B-5 A-5
+  slurs:
+  - 0..9/2 rh
 - bar: 63
   harmony:
   - beat_offset: 0.0
@@ -705,6 +1258,9 @@ bars:
     bass: A-2
     chord: Perfect Fourth with octave doublings above Ab
   melody: F5 E-5 F5 E-5 D-5
+  slurs:
+  - 0..3 rh
+  - 3..6 rh
 - bar: 64
   harmony:
   - beat_offset: 0.0
@@ -716,6 +1272,10 @@ bars:
     bass: A-2
     chord: Perfect Fourth with octave doublings above Ab
   melody: A-5 B-5 A-5 B-5 A-5 B-5 A-5
+  slurs:
+  - 0..3 lh
+  - 0..6 rh
+  - 3..6 lh
 - bar: 65
   harmony:
   - beat_offset: 0.0
@@ -727,6 +1287,13 @@ bars:
     bass: A-2
     chord: Perfect Fourth with octave doublings above Ab
   melody: F6 E-6 D-6 A-5 F5 G-5
+  texts:
+  - sempre pianissimo @0 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 lh
+  - 3..12 rh
 - bar: 66
   harmony:
   - beat_offset: 0.0
@@ -738,6 +1305,9 @@ bars:
     bass: A-2
     chord: Perfect Fourth with octave doublings above Ab
   melody: B-5 A-5
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
 - bar: 67
   harmony:
   - beat_offset: 0.0
@@ -749,6 +1319,18 @@ bars:
     bass: A-2
     chord: Db-incomplete major-seventh chord
   melody: F5
+  dynamics:
+  - fz @0 rh
+  - pp @0 lh
+  texts:
+  - sempre @0 lh
+  slurs:
+  - 0..5/2 lh
+  - 5/2..11/2 lh
+  - 11/2..17/2 lh
+  pedal:
+  - 5/2..5
+  - 11/2..8
 - bar: 68
   harmony:
   - beat_offset: 0.0
@@ -760,6 +1342,12 @@ bars:
     bass: A-2
     chord: Gb-quartal trichord
   melody: ''
+  slurs:
+  - 5/2..11/2 lh
+  - 11/2..17/2 lh
+  pedal:
+  - 5/2..5
+  - 11/2..8
 - bar: 69
   harmony:
   - beat_offset: 0.0
@@ -771,6 +1359,14 @@ bars:
     bass: A2
     chord: Diminished Fourth with octave doublings above A
   melody: ''
+  texts:
+  - smorz. @0 rh
+  slurs:
+  - 5/2..11/2 lh
+  - 11/2..17/2 lh
+  pedal:
+  - 5/2..5
+  - 11/2..8
 - bar: 70
   harmony:
   - beat_offset: 0.0
@@ -782,6 +1378,13 @@ bars:
     bass: D-3
     chord: Bb-minor triad
   melody: B-5 C6 D-6 A5 B-5 G-5
+  texts:
+  - rall. e dolciss. @0 rh
+  slurs:
+  - 5/2..6 lh
+  - 3..6 rh
+  pedal:
+  - 5/2..11/2
 - bar: 71
   harmony:
   - beat_offset: 0.0
@@ -793,6 +1396,16 @@ bars:
     bass: B-2
     chord: F-tritone quartal tetrachord
   melody: F5 F5 F5 F5 G-5 F5 E-5 C5
+  texts:
+  - a tempo @0 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 lh
+  - 3..9 rh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 72
   harmony:
   - beat_offset: 0.0
@@ -804,6 +1417,13 @@ bars:
     bass: B-2
     chord: Bb-minor triad
   melody: D-5 B-4 B-5 C6 D-6 A5 C6 B-5 G-5
+  slurs:
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 73
   harmony:
   - beat_offset: 0.0
@@ -816,6 +1436,16 @@ bars:
     chord: F-tritone quartal tetrachord
   melody: F5 G-5 E5 F5 F7 E7 E-7 D-7 C7 B-6 A6 G-6 F6 E6 E-6 D-6 C6 B-5 A5 G-5 F5 G-5 E5 F5 B4 C5 E5 E-5
     D-5
+  texts:
+  - legatissimo @4/3 rh
+  slurs:
+  - 0..4/3 rh
+  - 0..3 lh
+  - 4/3..6 rh
+  - 3..9 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 74
   harmony:
   - beat_offset: 0.0
@@ -827,6 +1457,14 @@ bars:
     bass: B-2
     chord: Bb-minor triad
   melody: D-5 B-4 B-5 B-5 B-5
+  hairpins:
+  - < 2..5 rh
+  slurs:
+  - 0..3 rh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..11/2
 - bar: 75
   harmony:
   - beat_offset: 0.0
@@ -838,6 +1476,16 @@ bars:
     bass: E-3
     chord: Eb-minor triad
   melody: B-5 D5 E-5 F5 E-5 D5 E-5 G-5 F5
+  hairpins:
+  - '> 0..2 rh'
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 76
   harmony:
   - beat_offset: 0.0
@@ -849,6 +1497,18 @@ bars:
     bass: F3
     chord: F-dominant seventh chord
   melody: F5 E5 F5 G5 A5 B-5 C6
+  hairpins:
+  - '> 0..2 rh'
+  - < 4..11/2 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 lh
+  - 4..9/2 rh
+  - 4..6 rh
+  pedal:
+  - 0..2
+  - 3..11/2
 - bar: 77
   harmony:
   - beat_offset: 0.0
@@ -860,6 +1520,16 @@ bars:
     bass: F2
     chord: F-tritone quartal tetrachord
   melody: D-6 B-5 G-5 B-4 D-5 C5
+  dynamics:
+  - f @0 rh
+  slurs:
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..2
+  - 3..5
 - bar: 78
   harmony:
   - beat_offset: 0.0
@@ -871,6 +1541,17 @@ bars:
     bass: F2
     chord: F-tritone quartal tetrachord
   melody: F6 D-6 B-5 G-5 B-4 D-5 C5
+  texts:
+  - cresc. @0 rh
+  slurs:
+  - 0..3/2 rh
+  - 0..3 rh
+  - 0..3 lh
+  - 3..6 rh
+  - 3..6 lh
+  pedal:
+  - 0..2
+  - 3..5
 - bar: 79
   harmony:
   - beat_offset: 0.0
@@ -882,6 +1563,18 @@ bars:
     bass: E-3
     chord: Cb-all-interval tetrachord
   melody: D-7 B-6 G-6 D-6 B-5 B-4 C-5 A4
+  dynamics:
+  - ff @0 rh
+  texts:
+  - dimin. @5 rh
+  slurs:
+  - 0..1 rh
+  - 0..3 lh
+  - 3..5 lh
+  - 3..9 rh
+  pedal:
+  - 0..5/2
+  - 3..5
 - bar: 80
   harmony:
   - beat_offset: 0.0
@@ -893,6 +1586,15 @@ bars:
     bass: B-2
     chord: Eb-minor-diminished tetrachord
   melody: B-4 C-5 A4
+  dynamics:
+  - p @0 rh
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  - 3..9 rh
+  pedal:
+  - 0..5/2
+  - 3..5
 - bar: 81
   harmony:
   - beat_offset: 0.0
@@ -904,6 +1606,16 @@ bars:
     bass: B-2
     chord: Eb-minor-diminished tetrachord
   melody: B-4 C-5 E-5 G-5 C-6 E-6 A4
+  texts:
+  - smorz. @0 rh
+  slurs:
+  - 0..3 lh
+  - 3..9/2 rh
+  - 3..6 lh
+  - 11/2..8 rh
+  pedal:
+  - 0..5/2
+  - 3..11/2
 - bar: 82
   harmony:
   - beat_offset: 0.0
@@ -915,6 +1627,14 @@ bars:
     bass: B-2
     chord: A-diminished pentacluster
   melody: B-4 G-6
+  dynamics:
+  - ff @3 rh
+  slurs:
+  - 0..3 lh
+  - 3..6 lh
+  pedal:
+  - 0..5/2
+  - 3..23/2
 - bar: 83
   harmony:
   - beat_offset: 0.0
@@ -926,6 +1646,12 @@ bars:
     bass: G-3
     chord: A-German augmented sixth chord in third inversion
   melody: E-6 C-6 A5 G-5 E-5 C-5 A4 G-4 E-4 C-4 E-4
+  dynamics:
+  - ppp @5 rh
+  texts:
+  - accelerando @0 rh
+  - dimin. @3 rh
+  - ritenuto @5 rh
 - bar: 84
   harmony:
   - beat_offset: 0.0
@@ -937,6 +1663,11 @@ bars:
     bass: B-1
     chord: Bb-major triad
   melody: ''
+  slurs:
+  - 0..6 lh
+  - 0..6 lh
+  pedal:
+  - 0..5
 - bar: 85
   harmony:
   - beat_offset: 0.0
@@ -948,3 +1679,5 @@ bars:
     bass: B-1
     chord: Bb-major triad
   melody: ''
+  pedal:
+  - 0..4

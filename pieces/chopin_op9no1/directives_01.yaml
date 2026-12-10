@@ -16,7 +16,7 @@ notes:
   - "Default: violins in octaves at the D♭ shift; light winds (clarinets + bassoon 1) hold chord tones below the melody's octave, pp."
   - "Default: oboe + bassoon an octave below for the G♭-minor descent; bassoon pedal at B♭2/F2, not the lowest B♭1."
   - "Flag: the bar-11 run an octave lower (as confirmed) now ends on C4 and leaps a ninth to bar 12's D♭5 (a step in the original)."
-  - "Flag: Chopin's dynamics, slurs and pedalling are not in the converted source, so only the dynamics above are marked; grace notes are not orchestrated yet."
+  - "Flag (v01 only): Chopin's dynamics, slurs and pedalling were not in the converted source, so only the dynamics above were marked. From v02 they are, and each part's dynamics, hairpins, slurs and words follow Chopin's (see Expression). Grace notes are not orchestrated yet."
   - "Flag: the 11-note runs display with dotted-sixteenth note values inside the tuplet; durations are exact — a notation cosmetic to fix in MuseScore or in a later round."
 
 sections:

@@ -4,11 +4,13 @@ from __future__ import annotations
 import copy
 from dataclasses import dataclass, field
 
-from music21 import articulations, chord, dynamics, expressions, layout, metadata, note, stream, tie
+from music21 import (articulations, chord, dynamics, expressions, layout, metadata, note, spanner,
+                     stream, tie)
 
 from .checker import check_ranges
 from .directives import Directives, DirectiveError
 from .events import Event
+from .expression import RULES, gesture_meta, shape_part
 from .gestures import REALISERS
 from .reading import Reading, read_score
 
@@ -28,6 +30,7 @@ class Report:
     range_problems: list[str] = field(default_factory=list)
     reading_notes: list[str] = field(default_factory=list)
     executor_notes: list[str] = field(default_factory=list)
+    expression: list[str] = field(default_factory=list)
 
     def markdown(self) -> str:
         lines = [f"# Report — {self.piece}", ""]
@@ -35,6 +38,9 @@ class Report:
             lines += ["## Defaults and flags (executor)", *[f"- {n}" for n in self.executor_notes], ""]
         if self.reading_notes:
             lines += ["## Reading notes", *[f"- {n}" for n in self.reading_notes], ""]
+        if self.expression:
+            lines += ["## Expression (from the composer's markings)",
+                      *[f"- {n}" for n in self.expression], ""]
         lines += ["## Sections"]
         for s in self.sections:
             lines += [f"### Bars {s['bars']} — {s['label']}", *[f"- {x}" for x in s["log"]], ""]
@@ -116,11 +122,22 @@ def _make(pitches, ql):
     return n
 
 
-def _place(part: stream.Part, reading: Reading, events: list[Event]):
+def _place(part: stream.Part, reading: Reading, events: list[Event], shape=None):
     measures = list(part.getElementsByClass(stream.Measure))
     kept = {m.number for m in measures}
     info = {m.number: m for m in reading.measures}
     filled: dict[int, list[tuple[float, float]]] = {m.number: [] for m in measures}
+    placed: dict[float, list] = {}        # event onset -> its notes (tied pieces)
+
+    def at(t):
+        """(measure, local offset) of absolute offset t among the kept measures."""
+        for m in measures:
+            mi = info[m.number]
+            if mi.start - EPS <= t < mi.end - EPS:
+                return m, t - mi.start
+        m = measures[-1]
+        return m, info[m.number].end - info[m.number].start
+
     for e in events:
         pieces = [(mi, max(e.offset, mi.start), min(e.end, mi.end)) for mi in reading.measures
                   if mi.number in kept and mi.start < e.end - EPS and mi.end > e.offset + EPS]
@@ -130,8 +147,15 @@ def _place(part: stream.Part, reading: Reading, events: list[Event]):
             if len(pieces) > 1:
                 n.tie = tie.Tie("start" if k == 0 else "stop" if k == len(pieces) - 1 else "continue")
             local = a - mi.start
+            placed.setdefault(float(e.offset), []).append(n)
             if k == 0:
-                if "dynamic" in e.marks:
+                if shape is not None and e.offset in shape.dynamics:
+                    words = shape.dynamics[e.offset].split()
+                    m.insert(local, dynamics.Dynamic(words[0]))
+                    if len(words) > 1:    # "fz p": accent on the attack, level just after
+                        m2, local2 = at(e.offset + min(1.0, e.dur / 2))
+                        m2.insert(local2, dynamics.Dynamic(words[1]))
+                elif "dynamic" in e.marks:
                     m.insert(local, dynamics.Dynamic(e.marks["dynamic"]))
                 if "technique" in e.marks:
                     m.insert(local, expressions.TextExpression(TECHNIQUE_TEXT[e.marks["technique"]]))
@@ -155,6 +179,25 @@ def _place(part: stream.Part, reading: Reading, events: list[Event]):
             t = max(t, a + d)
         if t < length - EPS:
             m.insert(t, note.Rest(quarterLength=length - t))
+    if shape is not None:
+        for a, b, kind in shape.hairpins:
+            anchors = []
+            for t in (a, b):
+                m, local = at(t)
+                sa = spanner.SpannerAnchor()
+                m.insert(local, sa)
+                anchors.append(sa)
+            cls = dynamics.Crescendo if kind == "cresc" else dynamics.Diminuendo
+            part.insert(0, cls(*anchors))
+        for a, b in shape.slurs:
+            first, last = placed.get(float(a)), placed.get(float(b))
+            if first and last:
+                part.insert(0, spanner.Slur(first[0], last[-1]))
+        for t, text in shape.texts:
+            m, local = at(t)
+            te = expressions.TextExpression(text)
+            te.style.fontStyle = "italic"
+            m.insert(local, te)
     # measures were appended while empty, so fix their offsets now that they have content
     for m in measures:
         part.setElementOffset(m, info[m.number].start)
@@ -169,11 +212,17 @@ def arrange(source, directives: Directives, reading: Reading | None = None,
                              "all bars must be integers")
     from music21 import converter
     score_in = converter.parse(str(source)) if not isinstance(source, stream.Score) else source
-    reading = reading or read_score(score_in)
+    if reading is None:
+        from .marks import Marks, read_marks
+        marks = Marks() if isinstance(source, stream.Score) else read_marks(source)
+        reading = read_score(score_in, marks=marks)
     bar_of = _bar_of(reading)
     report = Report(directives.piece, reading_notes=list(reading.notes),
                     executor_notes=list(directives.notes or []))
     material: dict[str, list[Event]] = {}
+    marks = reading.marks
+    shaping = bool(marks.dynamics or marks.hairpins)
+    meta = {}
     for s in directives.sections:
         start, end = reading.bar_span(s.first, s.last)
         log = []
@@ -181,7 +230,14 @@ def arrange(source, directives: Directives, reading: Reading | None = None,
             out, glog = REALISERS[g["type"]](g, start, end, reading, directives.key,
                                              directives.ensemble)
             log += glog
+            gid = len(meta)
+            onsets = [e.offset for ev in out.values() for e in ev]
+            meta[gid] = gesture_meta(g, min(onsets) if onsets else start, marks)
             for inst, ev in out.items():
+                if shaping:   # dynamics come from the composer's markings, see expression.py
+                    ev = [Event(e.offset, e.dur, e.pitches,
+                                {**{k: v for k, v in e.marks.items() if k != "dynamic"}, "_g": gid})
+                          for e in ev]
                 material.setdefault(inst, []).extend(ev)
         fmt = lambda b: "end" if b is None else (str(b) if isinstance(b, int) else f"{b[0]} beat+{b[1]}")
         report.sections.append({"bars": f"{fmt(s.first)}–{fmt(s.last)}",
@@ -197,12 +253,21 @@ def arrange(source, directives: Directives, reading: Reading | None = None,
     src_part = list(score_in.parts)[0]
     out = stream.Score()
     out.insert(0, metadata.Metadata(title=title or directives.piece, composer="arr. Salieri"))
+    shapes = {}
+    if shaping:
+        bar_len = reading.time_signature.barDuration.quarterLength if reading.time_signature else 4.0
+        report.expression += RULES
+        for name in directives.ensemble:
+            if name in material:
+                shapes[name] = shape_part(name, material[name], meta, marks, bar_len,
+                                          reading.window, bar_of)
+                report.expression += shapes[name].log
     parts = {}
     for name in directives.ensemble:
         if name not in material:
             continue
         p = _skeleton(src_part, directives.ensemble[name], keep)
-        _place(p, reading, material[name])
+        _place(p, reading, material[name], shapes.get(name))
         p.atSoundingPitch = True
         parts[name] = p
         out.insert(0, p)

@@ -16,6 +16,7 @@ Status key: ✅ implemented in `salieri.gestures` · 🔜 planned (milestone) ·
 | `dynamic` | dynamic at the gesture's first note (`pp`…`ff`) |
 | `articulation` | `legato` (default), `staccato`, `tenuto`, `accent` |
 | `technique` | strings: `arco`, `pizz`, `con_sord`, `tremolo` |
+| `role` | `lead` or `accompaniment`; default: a `line` of the melody is the lead, everything else accompaniment (drives dynamics from the composer's markings) |
 | `fold` | `true` = move notes outside the instrument's range by octaves into range (each move reported) |
 
 Positions in `bars`: an integer bar, or `[bar, beat_offset]` (quarter notes from the bar's start;

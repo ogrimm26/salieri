@@ -12,6 +12,16 @@ transpositions are in [`src/salieri/data/ensemble.yaml`](../src/salieri/data/ens
 - A lead in a single wind instrument needs a **lighter accompaniment**: fewer string parts, *p*/*pp*, mutes or divided strings, nothing in the same register as the lead.
 - Instruments are **held in reserve** for contrast: if a later directive brings in a section "fresh", it stays silent before that point unless the dictation says otherwise.
 - Accompaniment dynamics are one level below the lead's unless asked.
+- **The composer's markings drive the dynamics** when the source has them (`salieri.expression`):
+  the lead (a `line` of the melody, or `role: lead`) plays at the composer's level, the
+  accompaniment one level below; a gesture's own `dynamic` sets its offset at entry. Dynamics
+  are written at every entry (after a bar or more of rest) and at each level change.
+- Accents written with a level (*fz p*) go to the lead only, as *fz* on the attack and the level
+  just after it. The accompaniment takes only the level.
+- Hairpins: all of the composer's hairpins in the lead; in the accompaniment only those at least
+  one beat long (short swells shape the melody); each is trimmed to the part's own notes.
+- Words: tempo and dynamic words (*smorz.*, *cresc.*, *a tempo*…) to every part playing;
+  character words (*espress.*, *legatissimo*…) to the lead.
 
 ## 2. Doublings (Classical habits)
 
@@ -59,4 +69,6 @@ transpositions are in [`src/salieri/data/ensemble.yaml`](../src/salieri/data/ens
 - Spelling of the source is preserved through all transpositions (E♯ stays E♯).
 - Transposing instruments are written at written pitch, with transposed key signatures.
 - Dynamics, articulation and technique (mutes, pizz./arco) are marked at every entry.
-- Phrasing slurs follow the source line.
+- Phrasing slurs follow the source line: `line` and `figuration` gestures take the slurs of
+  the staff they come from, over their own notes, split at the part's rests (a string slur
+  never crosses a rest); slurs may touch but not overlap.
