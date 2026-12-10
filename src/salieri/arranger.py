@@ -167,7 +167,8 @@ def arrange(source, directives: Directives, reading: Reading | None = None,
             log += glog
             for inst, ev in out.items():
                 material.setdefault(inst, []).extend(ev)
-        report.sections.append({"bars": f"{s.first}–{s.last if s.last is not None else 'end'}",
+        fmt = lambda b: "end" if b is None else (str(b) if isinstance(b, int) else f"{b[0]} beat+{b[1]}")
+        report.sections.append({"bars": f"{fmt(s.first)}–{fmt(s.last)}",
                                 "label": s.label, "log": log})
     for inst in material:
         material[inst] = _merge_part(material[inst], inst, bar_of, report.conflicts)

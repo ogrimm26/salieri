@@ -1,0 +1,950 @@
+key_estimate: C# major
+time_signature: 6/4
+harmony_window: 3.0
+notes:
+- 10 grace note(s) skipped in v0 reading
+landmarks: {}
+bars:
+- bar: 0
+  harmony:
+  - beat_offset: 0.0
+    root: G-
+    bass: G-5
+    chord: Gb-major-minor diminished pentachord
+  melody: B-5 C6 D-6 A5 B-5 G-5
+- bar: 1
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: F
+    bass: B-2
+    chord: F-tritone quartal tetrachord
+  melody: F5 F5 F5 F5 G-5 F5 E-5 C5
+- bar: 2
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  melody: D-5 B-4 B-5 C6 D-6 A5 B-5 A5 G#5 A5 C6 B-5 G-5
+- bar: 3
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: F
+    bass: B-2
+    chord: F-tritone quartal tetrachord
+  melody: F5 G-5 E5 F5 B-5 A5 A-5 G5 G-5 F5 E5 E-5 D5 D-5 C5 D-5 C5 B4 C5 F5 E5 E-5
+- bar: 4
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  melody: D-5 B-4 B-5 B-5 B-5
+- bar: 5
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Db-major triad
+  - beat_offset: 3.0
+    root: G-
+    bass: G-2
+    chord: Gb-major triad
+  melody: A-5 D-5 B-4 C5 D-5 G-5
+- bar: 6
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Db-major triad
+  - beat_offset: 3.0
+    root: G-
+    bass: G-2
+    chord: Gb-minor triad
+  melody: F5 E-5 F5 E-5 D-5 B--4
+- bar: 7
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Db-major triad
+  - beat_offset: 3.0
+    root: C
+    bass: G-2
+    chord: C-diminished minor-ninth chord
+  melody: A-4 D-5 E-5 F5 E-5 D-5 E-5
+- bar: 8
+  harmony:
+  - beat_offset: 0.0
+    root: F
+    bass: F2
+    chord: F-dominant seventh chord
+  - beat_offset: 3.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  melody: F5 B-5 C6 D-6 A5 B-5 G-5
+- bar: 9
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: F
+    bass: B-2
+    chord: F-tritone quartal tetrachord
+  melody: F5 F5 F5 F5 G-5 F5 E-5 C5
+- bar: 10
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  melody: D-5 B-4 B-5 C6 D-6 A5 B-5 A5 G#5 A5 C6 B-5 G-5
+- bar: 11
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: F
+    bass: B-2
+    chord: F-tritone quartal tetrachord
+  melody: F5 F7 E7 E-7 D-7 C7 B-6 G-6 F6 E6 E-6 D-6 C6 B-5 A5 G-5 F5 C5
+- bar: 12
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  melody: D-5 B-4 B-5 B-5 B-5
+- bar: 13
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-dominant seventh chord
+  - beat_offset: 3.0
+    root: E-
+    bass: E-3
+    chord: Eb-minor triad
+  melody: B-5 D5 E-5 D5 E-5 G-5 F5
+- bar: 14
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: C3
+    chord: C-dominant seventh chord
+  - beat_offset: 3.0
+    root: F
+    bass: F3
+    chord: F-dominant seventh chord
+  melody: F5 E5 F5 E5 F5 G5 A5 B-5 C6
+- bar: 15
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: B-2
+    chord: Eb-minor-ninth chord
+  - beat_offset: 3.0
+    root: F
+    bass: F2
+    chord: F-tritone quartal tetrachord
+  melody: D-6 B-5 G-5 B-4 D-5 C5
+- bar: 16
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: B-2
+    chord: Eb-minor-ninth chord
+  - beat_offset: 3.0
+    root: F
+    bass: F2
+    chord: F-tritone quartal tetrachord
+  melody: F6 D-6 B-5 G-5 B-4 D-5 C5
+- bar: 17
+  harmony:
+  - beat_offset: 0.0
+    root: G-
+    bass: G-2
+    chord: Gb-dominant seventh chord
+  - beat_offset: 3.0
+    root: C-
+    bass: E-3
+    chord: Cb-all-interval tetrachord
+  melody: D-7 B-6 G-6 D-6 B-5 B-4 C-5 A4
+- bar: 18
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: B-
+    bass: E-2
+    chord: Bb-perfect-fourth minor tetrachord
+  melody: B-4
+- bar: 19
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Db-tritone-fourth
+  melody: F5 F-5
+- bar: 20
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: D-2
+    chord: Ab-tritone quartal tetrachord
+  - beat_offset: 3.0
+    root: A-
+    bass: D-2
+    chord: Ab-tritone quartal tetrachord
+  melody: E-5 F5 E-5 C5 B-4 A-4
+- bar: 21
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: D-2
+    chord: Ab-tritone quartal tetrachord
+  - beat_offset: 3.0
+    root: A-
+    bass: D-2
+    chord: Ab-tritone quartal tetrachord
+  melody: B-4 C5 D-5 E-5
+- bar: 22
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: D-2
+    chord: Ab-perfect-fourth major tetrachord
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: F5 G-5 B-5 A-5 F5
+- bar: 23
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: A
+    bass: C#2
+    chord: A-incomplete dominant-seventh chord
+  melody: F5 E5
+- bar: 24
+  harmony:
+  - beat_offset: 0.0
+    root: D
+    bass: D2
+    chord: D-major triad
+  - beat_offset: 3.0
+    root: G
+    bass: D2
+    chord: Perfect Fourth with octave doublings above D
+  melody: D5 E5 D5 A4 B4
+- bar: 25
+  harmony:
+  - beat_offset: 0.0
+    root: D
+    bass: D2
+    chord: D-major triad
+  - beat_offset: 3.0
+    root: C#
+    bass: G2
+    chord: C#-diminished seventh chord
+  melody: D5 E5 D5 A4 B-4
+- bar: 26
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: A-2
+    chord: Eb-perfect-fourth diminished tetrachord
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: C5 D-5
+- bar: 27
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Db-tritone-fourth
+  melody: F5 F-5
+- bar: 28
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: D-2
+    chord: Ab-tritone quartal tetrachord
+  - beat_offset: 3.0
+    root: A-
+    bass: D-2
+    chord: Ab-tritone quartal tetrachord
+  melody: E-5 F5 E-5 C5 B-4 A-4
+- bar: 29
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: D-2
+    chord: Ab-tritone quartal tetrachord
+  - beat_offset: 3.0
+    root: A-
+    bass: D-2
+    chord: Ab-tritone quartal tetrachord
+  melody: B-4 C5 D-5 E-5
+- bar: 30
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: D-2
+    chord: Ab-perfect-fourth major tetrachord
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: F5 G-5 B-5 A-5 F5
+- bar: 31
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: A
+    bass: C#2
+    chord: A-incomplete dominant-seventh chord
+  melody: F5 E5
+- bar: 32
+  harmony:
+  - beat_offset: 0.0
+    root: D
+    bass: D2
+    chord: D-major triad
+  - beat_offset: 3.0
+    root: G
+    bass: D2
+    chord: Perfect Fourth with octave doublings above D
+  melody: D5 E5 D5 A4 B4
+- bar: 33
+  harmony:
+  - beat_offset: 0.0
+    root: D
+    bass: D2
+    chord: D-major triad
+  - beat_offset: 3.0
+    root: C#
+    bass: G2
+    chord: C#-diminished seventh chord
+  melody: D5 E5 D5 A4 B-4
+- bar: 34
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: A-2
+    chord: Eb-perfect-fourth diminished tetrachord
+  - beat_offset: 3.0
+    root: B-
+    bass: D-2
+    chord: Bb-incomplete minor-seventh chord
+  melody: C5 D-5
+- bar: 35
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: A-2
+    chord: Ab-major triad
+  - beat_offset: 3.0
+    root: B-
+    bass: A-2
+    chord: Bb-dominant seventh chord
+  melody: E-5 F5
+- bar: 36
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: G-2
+    chord: Eb-minor triad
+  - beat_offset: 3.0
+    root: A-
+    bass: G-2
+    chord: Ab-dominant seventh chord
+  melody: G-5 F5 G-5 A-5 B-5 B-5 E-5 A-5
+- bar: 37
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: F2
+    chord: Db-major triad
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: B-5 A-5 G-5 F5 F5 G-5 F5 E-5 D-5
+- bar: 38
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: D-2
+    chord: Eb-dominant seventh chord
+  - beat_offset: 3.0
+    root: A-
+    bass: D-2
+    chord: Ab-Roma (Gypsy) pentachord
+  melody: E-5 E5
+- bar: 39
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: A
+    bass: C#2
+    chord: A-incomplete dominant-seventh chord
+  melody: F5 E5
+- bar: 40
+  harmony:
+  - beat_offset: 0.0
+    root: D
+    bass: D2
+    chord: D-major triad
+  - beat_offset: 3.0
+    root: G
+    bass: D2
+    chord: Perfect Fourth with octave doublings above D
+  melody: D5 E5 D5 A4 B4
+- bar: 41
+  harmony:
+  - beat_offset: 0.0
+    root: D
+    bass: D2
+    chord: D-major triad
+  - beat_offset: 3.0
+    root: C#
+    bass: G2
+    chord: C#-diminished seventh chord
+  melody: D5 E5 D5 A4 B-4
+- bar: 42
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: A-2
+    chord: Eb-perfect-fourth diminished tetrachord
+  - beat_offset: 3.0
+    root: B-
+    bass: D-2
+    chord: Bb-incomplete minor-seventh chord
+  melody: C5 D-5
+- bar: 43
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: A-2
+    chord: Ab-major triad
+  - beat_offset: 3.0
+    root: B-
+    bass: A-2
+    chord: Bb-dominant seventh chord
+  melody: E-5 F5
+- bar: 44
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: G-2
+    chord: Eb-minor triad
+  - beat_offset: 3.0
+    root: A-
+    bass: G-2
+    chord: Ab-dominant seventh chord
+  melody: G-5 F5 G-5 A-5 B-5 B-5 E-5 A-5
+- bar: 45
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: F2
+    chord: Db-major triad
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: B-5 A-5 G-5 F5 F5 G-5 F5 E-5 D-5
+- bar: 46
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: D-2
+    chord: Eb-dominant seventh chord
+  - beat_offset: 3.0
+    root: A-
+    bass: D-2
+    chord: Ab-Roma (Gypsy) pentachord
+  melody: E-5 E5
+- bar: 47
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: A
+    bass: C#2
+    chord: A-incomplete dominant-seventh chord
+  melody: F5 E5
+- bar: 48
+  harmony:
+  - beat_offset: 0.0
+    root: D
+    bass: D2
+    chord: D-major triad
+  - beat_offset: 3.0
+    root: G
+    bass: D2
+    chord: Perfect Fourth with octave doublings above D
+  melody: D5 E5 D5 A4 B4
+- bar: 49
+  harmony:
+  - beat_offset: 0.0
+    root: D
+    bass: D2
+    chord: D-major triad
+  - beat_offset: 3.0
+    root: C#
+    bass: G2
+    chord: C#-diminished seventh chord
+  melody: D5 E5 D5 A4 B-4
+- bar: 50
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: A-2
+    chord: Eb-perfect-fourth diminished tetrachord
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: C5 D-5
+- bar: 51
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: F5 E-5 F5 E-5 D-5
+- bar: 52
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: A-5 B-5 A-5 B-5 A-5
+- bar: 53
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: F5 E-5 F5 E-5 C-5 D-5
+- bar: 54
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: A-5 B-5 A-5 B-5 A-5 B-5 A-5
+- bar: 55
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: F6 E-6 C-6 A-5 F5 G-5
+- bar: 56
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: B-5 A-5
+- bar: 57
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  melody: F5 E-5 C-5 A-4 F4 G-4
+- bar: 58
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: D-2
+    chord: Perfect Fifth with octave doublings above Db
+  - beat_offset: 3.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  melody: B-4 A-4
+- bar: 59
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  - beat_offset: 3.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  melody: ''
+- bar: 60
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  - beat_offset: 3.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  melody: ''
+- bar: 61
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  - beat_offset: 3.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  melody: F5 E-5 F5 E-5 D-5
+- bar: 62
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  - beat_offset: 3.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  melody: A-5 B-5 A-5 B-5 A-5
+- bar: 63
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  - beat_offset: 3.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  melody: F5 E-5 F5 E-5 D-5
+- bar: 64
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  - beat_offset: 3.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  melody: A-5 B-5 A-5 B-5 A-5 B-5 A-5
+- bar: 65
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  - beat_offset: 3.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  melody: F6 E-6 D-6 A-5 F5 G-5
+- bar: 66
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  - beat_offset: 3.0
+    root: D-
+    bass: A-2
+    chord: Perfect Fourth with octave doublings above Ab
+  melody: B-5 A-5
+- bar: 67
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: A2
+    chord: Db-incomplete major-seventh chord
+  - beat_offset: 3.0
+    root: D-
+    bass: A-2
+    chord: Db-incomplete major-seventh chord
+  melody: F5
+- bar: 68
+  harmony:
+  - beat_offset: 0.0
+    root: G-
+    bass: G-2
+    chord: Gb-quartal trichord
+  - beat_offset: 3.0
+    root: G-
+    bass: A-2
+    chord: Gb-quartal trichord
+  melody: ''
+- bar: 69
+  harmony:
+  - beat_offset: 0.0
+    root: D-
+    bass: A2
+    chord: Db-incomplete major-seventh chord
+  - beat_offset: 3.0
+    root: D-
+    bass: A2
+    chord: Diminished Fourth with octave doublings above A
+  melody: ''
+- bar: 70
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-major-minor trichord
+  - beat_offset: 3.0
+    root: B-
+    bass: D-3
+    chord: Bb-minor triad
+  melody: B-5 C6 D-6 A5 B-5 G-5
+- bar: 71
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: F
+    bass: B-2
+    chord: F-tritone quartal tetrachord
+  melody: F5 F5 F5 F5 G-5 F5 E-5 C5
+- bar: 72
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  melody: D-5 B-4 B-5 C6 D-6 A5 C6 B-5 G-5
+- bar: 73
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: F
+    bass: B-2
+    chord: F-tritone quartal tetrachord
+  melody: F5 G-5 E5 F5 F7 E7 E-7 D-7 C7 B-6 A6 G-6 F6 E6 E-6 D-6 C6 B-5 A5 G-5 F5 G-5 E5 F5 B4 C5 E5 E-5
+    D-5
+- bar: 74
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  melody: D-5 B-4 B-5 B-5 B-5
+- bar: 75
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-dominant seventh chord
+  - beat_offset: 3.0
+    root: E-
+    bass: E-3
+    chord: Eb-minor triad
+  melody: B-5 D5 E-5 F5 E-5 D5 E-5 G-5 F5
+- bar: 76
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: C3
+    chord: C-dominant seventh chord
+  - beat_offset: 3.0
+    root: F
+    bass: F3
+    chord: F-dominant seventh chord
+  melody: F5 E5 F5 G5 A5 B-5 C6
+- bar: 77
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: B-2
+    chord: Eb-minor-ninth chord
+  - beat_offset: 3.0
+    root: F
+    bass: F2
+    chord: F-tritone quartal tetrachord
+  melody: D-6 B-5 G-5 B-4 D-5 C5
+- bar: 78
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: B-2
+    chord: Eb-minor-ninth chord
+  - beat_offset: 3.0
+    root: F
+    bass: F2
+    chord: F-tritone quartal tetrachord
+  melody: F6 D-6 B-5 G-5 B-4 D-5 C5
+- bar: 79
+  harmony:
+  - beat_offset: 0.0
+    root: G-
+    bass: G-2
+    chord: Gb-dominant seventh chord
+  - beat_offset: 3.0
+    root: C-
+    bass: E-3
+    chord: Cb-all-interval tetrachord
+  melody: D-7 B-6 G-6 D-6 B-5 B-4 C-5 A4
+- bar: 80
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: E-
+    bass: B-2
+    chord: Eb-minor-diminished tetrachord
+  melody: B-4 C-5 A4
+- bar: 81
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: E-
+    bass: B-2
+    chord: Eb-minor-diminished tetrachord
+  melody: B-4 C-5 E-5 G-5 C-6 E-6 A4
+- bar: 82
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-2
+    chord: Bb-minor triad
+  - beat_offset: 3.0
+    root: A
+    bass: B-2
+    chord: A-diminished pentacluster
+  melody: B-4 G-6
+- bar: 83
+  harmony:
+  - beat_offset: 0.0
+    root: A
+    bass: A4
+    chord: A-German augmented sixth chord in root position
+  - beat_offset: 3.0
+    root: A
+    bass: G-3
+    chord: A-German augmented sixth chord in third inversion
+  melody: E-6 C-6 A5 G-5 E-5 C-5 A4 G-4 E-4 C-4 E-4
+- bar: 84
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-1
+    chord: Bb-major triad
+  - beat_offset: 3.0
+    root: B-
+    bass: B-1
+    chord: Bb-major triad
+  melody: ''
+- bar: 85
+  harmony:
+  - beat_offset: 0.0
+    root: B-
+    bass: B-1
+    chord: Bb-major triad
+  - beat_offset: 3.0
+    root: B-
+    bass: B-1
+    chord: Bb-major triad
+  melody: ''

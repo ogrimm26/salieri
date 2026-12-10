@@ -33,3 +33,11 @@ entry that supersedes it, not by editing the old one.
 | C1 | Chopin Op. 9/1 | "The chord shift to D♭ major" = **bar 6** (not the bar-19 middle section). |
 | C2 | Chopin Op. 9/1 | At bar 6 **strings take over completely**, with **light wind accompaniment**. |
 | C3 | Chopin Op. 9/1 | Winds lead the **G♭/F♯-minor descent until it resolves to F major**; then the main melody returns **in the strings**, with a **low sustained bassoon alternating B♭ and F** as the harmony changes. |
+
+## Added 2026-12-10
+
+| # | Date | Decision | Why |
+|---|---|---|---|
+| D21 | 2026-12-10 | Sources: Chopin from Mutopia LilyPond (converted, verified against LilyPond MIDI); Beethoven from the ASAP dataset. See `pieces/SOURCES.md`. | No MusicXML of Op. 9/1 reachable; ASAP has the Pathétique. |
+| D22 | 2026-12-10 | Directive positions may be `[bar, beat_offset]`; gestures accept `fold: true`. | Landmarks fall mid-bar (the reprise's upbeat); octave doublings must fold at range limits. |
+| C4 | 2026-12-10 | **Chopin bar numbering: upbeat = bar 0.** In this numbering the D♭ shift is **bar 5**; C1's "bar 6" came from a secondary source that counts the upbeat as bar 1. *Pending user confirmation in read-back 01.* | Score check during M1. |

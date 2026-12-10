@@ -16,6 +16,10 @@ Status key: ✅ implemented in `salieri.gestures` · 🔜 planned (milestone) ·
 | `dynamic` | dynamic at the gesture's first note (`pp`…`ff`) |
 | `articulation` | `legato` (default), `staccato`, `tenuto`, `accent` |
 | `technique` | strings: `arco`, `pizz`, `con_sord`, `tremolo` |
+| `fold` | `true` = move notes outside the instrument's range by octaves into range (each move reported) |
+
+Positions in `bars`: an integer bar, or `[bar, beat_offset]` (quarter notes from the bar's start;
+an end position is exclusive). Pickup bars are bar 0 when the source numbers them so.
 
 ## Gestures
 

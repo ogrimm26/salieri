@@ -134,3 +134,30 @@ def test_render_pages(piano_path, directives_path, tmp_path):
     paths = write_outputs(score, tmp_path / "v01")
     pages = render_pages(paths["musicxml"])
     assert pages and all(p.stat().st_size > 10_000 for p in pages)
+
+
+def test_sub_bar_positions(tmp_path, piano_path):
+    p = tmp_path / "d.yaml"
+    p.write_text("piece: x\nstatus: confirmed\nkey: B- minor\nsections:\n"
+                 "  - bars: [1, [2, 3.0]]\n    gestures:\n"
+                 "      - {type: line, source: melody, to: [Oboe 1]}\n"
+                 "  - bars: [[2, 3.0], 2]\n    gestures:\n"
+                 "      - {type: line, source: melody, to: [Flute 1]}\n")
+    score, _ = arrange(piano_path, load_directives(p))
+    ob = _sounding(_part(score, "Oboe 1"))
+    fl = _sounding(_part(score, "Flute 1"))
+    assert ob == [(0.0, "F5"), (3.0, "G-5"), (4.0, "F5"), (6.0, "E5")]
+    assert fl == [(9.0, "C5")]
+
+
+def test_fold_into_range(tmp_path, piano_path):
+    p = tmp_path / "d.yaml"
+    p.write_text("piece: x\nstatus: confirmed\nkey: B- minor\nsections:\n"
+                 "  - bars: [1, 2]\n    gestures:\n"
+                 "      - {type: bass_pulse, every: 3.0, octave: -2, fold: true, to: [Contrabass]}\n")
+    score, report = arrange(piano_path, load_directives(p))
+    cb = _sounding(_part(score, "Contrabass"))
+    # B-flat 2 two octaves down = B-flat 0 -> folded to B-flat 1; F2 -> F0 -> F1
+    assert [n for _, n in cb] == ["B-1", "B-1", "F1", "F1"]
+    assert report.range_problems == []
+    assert "folded B-0 -> B-1" in report.markdown()

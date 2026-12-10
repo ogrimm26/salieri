@@ -19,6 +19,7 @@ from pathlib import Path
 import yaml
 from music21 import chord as m21chord
 from music21 import converter, stream
+from music21.common.numberTools import opFrac
 
 from .events import Event
 
@@ -55,15 +56,31 @@ class Reading:
     window: float
     notes: list[str] = field(default_factory=list)   # warnings for the user
 
-    def bar_span(self, first: int, last: int | None) -> tuple[float, float]:
+    def position(self, pos, edge: str) -> float:
+        """Absolute offset of a bar position.
+
+        pos: int bar number, or [bar, beat_offset] (quarter lengths from the bar's start).
+        edge: 'start' or 'end' -- for a plain int, the bar's start or end; for
+        [bar, offset] both mean that exact point (an end point is exclusive).
+        """
         nums = {m.number: m for m in self.measures}
-        if first not in nums:
-            raise KeyError(f"bar {first} not in score (bars {self.measures[0].number}-"
+        bar, off = (pos, None) if isinstance(pos, int) else (int(pos[0]), float(pos[1]))
+        if bar not in nums:
+            raise KeyError(f"bar {bar} not in score (bars {self.measures[0].number}-"
                            f"{self.measures[-1].number})")
-        end_m = self.measures[-1] if last is None else nums.get(last)
-        if end_m is None:
-            raise KeyError(f"bar {last} not in score")
-        return nums[first].start, end_m.end
+        m = nums[bar]
+        if off is None:
+            return m.start if edge == "start" else m.end
+        if not 0 <= off < m.end - m.start + 1e-9:
+            raise ValueError(f"offset {off} outside bar {bar}")
+        return m.start + off
+
+    def bar_span(self, first, last) -> tuple[float, float]:
+        start = self.position(first, "start")
+        end = self.measures[-1].end if last is None else self.position(last, "end")
+        if end <= start:
+            raise ValueError(f"empty span {first}..{last}")
+        return start, end
 
     def windows_in(self, start: float, end: float) -> list[HarmonyWindow]:
         return [w for w in self.harmony if start <= w.start < end]
@@ -71,15 +88,46 @@ class Reading:
 
 def _events(part: stream.Stream) -> tuple[list[Event], int]:
     """Absolute-offset events of a part (ties merged); grace notes skipped and counted."""
-    flat = part.stripTies().flatten()
-    out, graces = [], 0
+    flat = part.flatten()
+    raw, graces = [], 0
     for n in flat.notes:
         if n.duration.isGrace or n.quarterLength == 0:
             graces += 1
             continue
-        out.append(Event(float(n.getOffsetInHierarchy(flat)), n.quarterLength,
-                         tuple(copy.deepcopy(p) for p in n.pitches)))
-    out.sort(key=lambda e: (e.offset, min(p.ps for p in e.pitches)))
+        t = opFrac(n.getOffsetBySite(flat))
+        ttype = n.tie.type if n.tie is not None else None
+        for p in n.pitches:
+            pt = p.tie.type if getattr(p, "tie", None) is not None else ttype
+            raw.append((t, opFrac(n.quarterLength), copy.deepcopy(p), pt))
+    # merge ties ourselves: music21's stripTies misses 'continue' inside multi-voice bars
+    raw.sort(key=lambda x: x[0])
+    open_ties: dict[str, list] = {}
+    out = []
+    for t, d, p, tt in raw:
+        k = p.nameWithOctave
+        if tt in ("continue", "stop") and k in open_ties and abs(open_ties[k][0] + open_ties[k][1] - t) < 1e-6:
+            open_ties[k][1] = opFrac(open_ties[k][1] + d)
+            if tt == "stop":
+                del open_ties[k]
+            continue
+        rec = [t, d, p]
+        out.append(rec)
+        if tt in ("start", "continue"):
+            open_ties[k] = rec
+    out = [Event(t, d, (p,)) for t, d, p in out]
+    # a key notated in two voices at the same onset (e.g. a held tenor note shared with an
+    # arpeggio) is played once: keep one copy, with the longer duration
+    best: dict[tuple, Event] = {}
+    for e in out:
+        for p in e.pitches:
+            k = (e.offset, p.nameWithOctave)
+            if k not in best or e.dur > best[k].dur:
+                best[k] = Event(e.offset, e.dur, (p,))
+    merged: dict[tuple, Event] = {}
+    for (t, _), e in best.items():
+        k = (t, e.dur)
+        merged[k] = Event(t, e.dur, merged[k].pitches + e.pitches) if k in merged else e
+    out = sorted(merged.values(), key=lambda e: (e.offset, min(p.ps for p in e.pitches)))
     return out, graces
 
 

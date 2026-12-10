@@ -43,6 +43,31 @@ def _mark_first(events, g):
     return out
 
 
+def _fold(events, spec, logs, inst):
+    """Move out-of-range pitches by octaves into the instrument's range, logging each move."""
+    out = []
+    for e in events:
+        ps = []
+        for p in e.pitches:
+            q = copy.deepcopy(p)
+            while q.ps < spec.low.ps and q.ps + 12 <= spec.high.ps:
+                q.octave += 1
+            while q.ps > spec.high.ps and q.ps - 12 >= spec.low.ps:
+                q.octave -= 1
+            if q.nameWithOctave != p.nameWithOctave:
+                logs.append(f"{inst}: folded {p.nameWithOctave} -> {q.nameWithOctave} at {float(e.offset)}")
+            ps.append(q)
+        out.append(Event(e.offset, e.dur, tuple(ps), dict(e.marks)))
+    return out
+
+
+def apply_fold(g, out, ens, logs):
+    if g.get("fold"):
+        for inst in list(out):
+            out[inst] = _fold(out[inst], ens[inst], logs, inst)
+    return out
+
+
 def _merge_held(events):
     """Join consecutive events with identical pitches and no gap into one held event."""
     out = []
@@ -185,5 +210,16 @@ def sustain_chords(g, start, end, reading, key, ens):
                  + ", ".join(f"{i} {len(e)}" for i, e in out.items())]
 
 
-REALISERS = {"line": line, "bass_pulse": bass_pulse, "figuration": figuration,
-             "pedal": pedal, "sustain_chords": sustain_chords}
+_BASE = {"line": line, "bass_pulse": bass_pulse, "figuration": figuration,
+         "pedal": pedal, "sustain_chords": sustain_chords}
+
+
+def _with_fold(fn):
+    def realise(g, start, end, reading, key, ens):
+        out, logs = fn(g, start, end, reading, key, ens)
+        return apply_fold(g, out, ens, logs), logs
+    realise.__name__ = fn.__name__
+    return realise
+
+
+REALISERS = {name: _with_fold(fn) for name, fn in _BASE.items()}

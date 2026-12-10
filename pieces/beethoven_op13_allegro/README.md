@@ -4,7 +4,7 @@ Scope: the first 16–32 bars of the Allegro.
 
 | File | Status |
 |---|---|
-| `source.musicxml` | **needed** |
+| `source.musicxml` | ✅ bars 11–42 from the ASAP dataset (full movement alongside) |
 | `dictation_01.md` | **needed** — your Salieri dictation for these bars |
 
 Why this piece: contrasts with test case 1 — driving rhythm, *sf* accents, sudden dynamics;

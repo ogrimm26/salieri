@@ -4,11 +4,11 @@ Scope: opening to the reprise (about bars 1–13).
 
 | File | Status |
 |---|---|
-| `source.musicxml` | **needed** — export from MuseScore as MusicXML |
-| `reading.yaml` | after source arrives: `salieri read source.musicxml -o reading.yaml` |
+| `source.musicxml` | ✅ from Mutopia, converted and verified (see `../SOURCES.md`) |
+| `reading.yaml` | ✅ generated; key estimate is wrong (music21 says C♯ major) — the directive's key is used |
 | `dictation_01.md` | ✅ recorded |
-| `directives_01.yaml` | draft — bars TBD until the reading is checked |
+| `directives_01.yaml` | draft — landmarks resolved; awaiting read-back confirmation |
 
-Background (secondary sources, to verify against the score): A section bars 1–18, B section
-(D♭ major) bars 19–70, A′ bars 71–80; a local move to D♭ major at bar 6 with G♭-minor colour;
-reprise of the opening material at bar 10.
+Landmarks from the score (upbeat = bar 0): B♭ minor bars 0–4; D♭ major bar 5; G♭ minor from
+bar 6 beat 4; still over G♭ in bar 7; F⁷ bar 8; the melody's upbeat to the reprise at bar 8
+beat 4; reprise bar 9; *sotto voce* middle section bar 19.

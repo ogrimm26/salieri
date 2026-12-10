@@ -1,0 +1,358 @@
+key_estimate: c minor
+time_signature: 2/2
+harmony_window: 2.0
+notes: []
+landmarks: {}
+bars:
+- bar: 11
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: C2
+    chord: multiple octaves above C
+  - beat_offset: 2.0
+    root: C
+    bass: C2
+    chord: C-incomplete dominant-seventh chord
+  melody: C4 E4
+- bar: 12
+  harmony:
+  - beat_offset: 0.0
+    root: F
+    bass: C2
+    chord: F-minor-major ninth chord
+  - beat_offset: 2.0
+    root: B
+    bass: C2
+    chord: B-diminished minor-ninth chord
+  melody: F4 G4 A-4 B4
+- bar: 13
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: C2
+    chord: C-major-minor trichord
+  - beat_offset: 2.0
+    root: C
+    bass: C2
+    chord: C-incomplete dominant-seventh chord
+  melody: C5 C5 E5
+- bar: 14
+  harmony:
+  - beat_offset: 0.0
+    root: F
+    bass: C2
+    chord: F-minor-major ninth chord
+  - beat_offset: 2.0
+    root: B
+    bass: C2
+    chord: B-diminished minor-ninth chord
+  melody: F5 G5 A-5 B5
+- bar: 15
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: C2
+    chord: C-minor triad
+  - beat_offset: 2.0
+    root: G
+    bass: D2
+    chord: G-dominant seventh chord
+  melody: C6 G5
+- bar: 16
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: E-2
+    chord: C-minor triad
+  - beat_offset: 2.0
+    root: D
+    bass: F2
+    chord: D-diminished triad
+  melody: E-5 D5
+- bar: 17
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: G2
+    chord: C-minor triad
+  - beat_offset: 2.0
+    root: F#
+    bass: A-2
+    chord: F#-German augmented sixth chord
+  melody: C5 F#4
+- bar: 18
+  harmony:
+  - beat_offset: 0.0
+    root: F#
+    bass: F#2
+    chord: F#-diminished seventh chord
+  - beat_offset: 2.0
+    root: G
+    bass: G2
+    chord: G-dominant seventh chord
+  melody: A4 B4
+- bar: 19
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: C2
+    chord: Minor Third with octave doublings above C
+  - beat_offset: 2.0
+    root: C
+    bass: C2
+    chord: C-incomplete dominant-seventh chord
+  melody: C5 C4 E4
+- bar: 20
+  harmony:
+  - beat_offset: 0.0
+    root: F
+    bass: C2
+    chord: F-minor-major ninth chord
+  - beat_offset: 2.0
+    root: B
+    bass: C2
+    chord: B-diminished minor-ninth chord
+  melody: F4 G4 A-4 B4
+- bar: 21
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: C2
+    chord: C-major-minor trichord
+  - beat_offset: 2.0
+    root: C
+    bass: C2
+    chord: C-incomplete dominant-seventh chord
+  melody: C5 C5 E5
+- bar: 22
+  harmony:
+  - beat_offset: 0.0
+    root: F
+    bass: C2
+    chord: F-minor-major ninth chord
+  - beat_offset: 2.0
+    root: B
+    bass: C2
+    chord: B-diminished minor-ninth chord
+  melody: F5 G5 A-5 B5
+- bar: 23
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: C2
+    chord: C-minor triad
+  - beat_offset: 2.0
+    root: G
+    bass: D2
+    chord: G-dominant seventh chord
+  melody: C6 G5
+- bar: 24
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: E-2
+    chord: C-minor triad
+  - beat_offset: 2.0
+    root: D
+    bass: F2
+    chord: D-diminished triad
+  melody: E-5 D5
+- bar: 25
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: G2
+    chord: C-minor triad
+  - beat_offset: 2.0
+    root: F#
+    bass: A-2
+    chord: F#-German augmented sixth chord
+  melody: C5 F#4
+- bar: 26
+  harmony:
+  - beat_offset: 0.0
+    root: F#
+    bass: F#2
+    chord: F#-diminished seventh chord
+  - beat_offset: 2.0
+    root: F#
+    bass: F#2
+    chord: F#-diminished seventh chord
+  melody: A4
+- bar: 27
+  harmony:
+  - beat_offset: 0.0
+    root: G
+    bass: G2
+    chord: G-major triad
+  - beat_offset: 2.0
+    root: B
+    bass: B3
+    chord: Minor Third above B
+  melody: B4 G5
+- bar: 28
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: G3
+    chord: C-minor triad
+  - beat_offset: 2.0
+    root: C
+    bass: C4
+    chord: Minor Third above C
+  melody: G5
+- bar: 29
+  harmony:
+  - beat_offset: 0.0
+    root: D
+    bass: D4
+    chord: Minor Third above D
+  - beat_offset: 2.0
+    root: G
+    bass: B3
+    chord: G-dominant seventh chord
+  melody: F5 D5 B4 G4 F4 D4 B3
+- bar: 30
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: G3
+    chord: C-minor triad
+  - beat_offset: 2.0
+    root: F#
+    bass: A-1
+    chord: F#-Italian augmented sixth chord
+  melody: C4 E-4 C4 G3
+- bar: 31
+  harmony:
+  - beat_offset: 0.0
+    root: G
+    bass: G1
+    chord: G-major triad
+  - beat_offset: 2.0
+    root: B
+    bass: B3
+    chord: Minor Third above B
+  melody: G5
+- bar: 32
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: G3
+    chord: C-minor triad
+  - beat_offset: 2.0
+    root: C
+    bass: C4
+    chord: Minor Third above C
+  melody: G5
+- bar: 33
+  harmony:
+  - beat_offset: 0.0
+    root: D
+    bass: D4
+    chord: Minor Third above D
+  - beat_offset: 2.0
+    root: G
+    bass: B3
+    chord: G-dominant seventh chord
+  melody: F5 D5 B4 G4 F4 D4 B3
+- bar: 34
+  harmony:
+  - beat_offset: 0.0
+    root: C
+    bass: G3
+    chord: C-minor triad
+  - beat_offset: 2.0
+    root: F#
+    bass: A-1
+    chord: F#-Italian augmented sixth chord
+  melody: C4 E-4 C4 G3
+- bar: 35
+  harmony:
+  - beat_offset: 0.0
+    root: G
+    bass: G1
+    chord: Major Seventh with octave doublings above G
+  - beat_offset: 2.0
+    root: F#
+    bass: G1
+    chord: F#-tritone-fourth
+  melody: F#4 G4 C5
+- bar: 36
+  harmony:
+  - beat_offset: 0.0
+    root: G
+    bass: G1
+    chord: G-double-fourth tetramirror
+  - beat_offset: 2.0
+    root: G
+    bass: G1
+    chord: G-double-fourth tetramirror
+  melody: B4 F#5 G5 C6
+- bar: 37
+  harmony:
+  - beat_offset: 0.0
+    root: G
+    bass: G1
+    chord: Major Third with octave doublings above G
+  - beat_offset: 2.0
+    root: G
+    bass: G1
+    chord: Perfect Octave above G
+  melody: B5
+- bar: 38
+  harmony:
+  - beat_offset: 0.0
+    root: E-
+    bass: G1
+    chord: Eb-dominant seventh chord
+  - beat_offset: 2.0
+    root: E-
+    bass: G1
+    chord: Eb-dominant seventh chord
+  melody: E-4
+- bar: 39
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: A-1
+    chord: Ab-Balinese Pelog pentatonic
+  - beat_offset: 2.0
+    root: A-
+    bass: A-1
+    chord: Ab-double-fourth tetramirror
+  melody: C4 D-5 C5 G5
+- bar: 40
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: A-1
+    chord: Ab-double-fourth tetramirror
+  - beat_offset: 2.0
+    root: A-
+    bass: A-1
+    chord: Ab-double-fourth tetramirror
+  melody: A-5 D-6 C6 D-6
+- bar: 41
+  harmony:
+  - beat_offset: 0.0
+    root: A-
+    bass: A-1
+    chord: Major Third with octave doublings above Ab
+  - beat_offset: 2.0
+    root: A-
+    bass: A-1
+    chord: Perfect Octave above Ab
+  melody: C6
+- bar: 42
+  harmony:
+  - beat_offset: 0.0
+    root: A
+    bass: A1
+    chord: A-diminished seventh chord
+  - beat_offset: 2.0
+    root: A
+    bass: A1
+    chord: A-diminished seventh chord
+  melody: G-4

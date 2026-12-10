@@ -19,8 +19,8 @@ class DirectiveError(ValueError):
 
 @dataclass
 class Section:
-    first: int | str
-    last: int | str | None      # None = to the end of the piece
+    first: int | list | str     # bar, [bar, beat_offset] or "TBD"
+    last: int | list | str | None   # None = to the end; [bar, offset] = exclusive end point
     label: str
     gestures: list[dict]
 
@@ -36,8 +36,7 @@ class Directives:
     @property
     def executable(self) -> bool:
         return self.status == "confirmed" and all(
-            isinstance(s.first, int) and (s.last is None or isinstance(s.last, int))
-            for s in self.sections)
+            s.first != "TBD" and s.last != "TBD" for s in self.sections)
 
     def instruments_used(self) -> list[str]:
         used = {i for s in self.sections for g in s.gestures for i in _targets(g)}
@@ -71,8 +70,12 @@ def load_directives(path: str | Path) -> Directives:
             raise DirectiveError(f"section {i}: bars must be [first, last]")
         first, last = bars
         for b in (first, last):
-            if not (isinstance(b, int) or b is None or b == "TBD"):
-                raise DirectiveError(f"section {i}: bar {b!r} must be an integer, null or TBD")
+            ok = isinstance(b, int) or b is None or b == "TBD" or (
+                isinstance(b, list) and len(b) == 2 and isinstance(b[0], int)
+                and isinstance(b[1], (int, float)))
+            if not ok:
+                raise DirectiveError(f"section {i}: bar {b!r} must be an integer, "
+                                     f"[bar, beat_offset], null or TBD")
         if first is None:
             raise DirectiveError(f"section {i}: first bar cannot be null")
         if "TBD" in (first, last) and status == "confirmed":

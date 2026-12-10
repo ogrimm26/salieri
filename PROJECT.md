@@ -5,7 +5,7 @@
 > human supplies the musical ideas and the AI executes them as a musically intelligent
 > orchestrator.
 
-Status: **M0 (scaffold)** — see [Milestones](#milestones). Settled choices live in
+Status: **M1 (test case 1 in) — read-back pending** — see [Milestones](#milestones). Settled choices live in
 [`docs/DECISIONS.md`](docs/DECISIONS.md); this file is the plan.
 
 ---
@@ -144,9 +144,9 @@ inside a directive and still pass the checker.
 ## 8. Test cases
 
 1. **Chopin, Nocturne Op. 9 No. 1** (B♭ minor) — opening to the reprise.
-   [`pieces/chopin_op9no1/`](pieces/chopin_op9no1/) — dictation recorded, directives drafted, awaiting source file.
+   [`pieces/chopin_op9no1/`](pieces/chopin_op9no1/) — source verified, reading done, directives drafted, awaiting read-back confirmation.
 2. **Beethoven, Sonata Op. 13 "Pathétique", I. Allegro di molto e con brio** — first 16–32 bars.
-   [`pieces/beethoven_op13_allegro/`](pieces/beethoven_op13_allegro/) — awaiting dictation and source file.
+   [`pieces/beethoven_op13_allegro/`](pieces/beethoven_op13_allegro/) — source in place; awaiting dictation.
    Contrast with test 1: driving rhythm, *sf*, broken-octave bass → tremolo, horns and timpani.
 
 ## 9. Milestones
@@ -154,7 +154,7 @@ inside a directive and still pass the checker.
 No dates: this is a passion project. Each milestone ends in something you can open and hear.
 
 - **M0 — Scaffold** ✅ repo, docs, conventions, gesture spec, core package with tests.
-- **M1 — Test case 1 in**: Chopin MusicXML supplied; bar numbers verified; `reading.yaml` reviewed and corrected.
+- **M1 — Test case 1 in** (in progress: source ✅, reading ✅, read-back pending): Chopin MusicXML supplied; bar numbers verified; `reading.yaml` reviewed and corrected.
 - **M2 — First real round**: directives for Chopin confirmed and executed; v01 score + report; your feedback.
 - **M3 — Previews**: SFZ audio rendering in the workspace; short-score / changed-bars views for phone.
 - **M4 — Round-trip**: re-ingest your edited MusicXML, diff against vNN, keep your edits in later rounds.
