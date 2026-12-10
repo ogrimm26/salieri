@@ -29,7 +29,7 @@ an end position is exclusive). Pickup bars are bar 0 when the source numbers the
 | `bass_pulse` | ✅ | `every` (quarter lengths), `hold` (true = sustain to next pulse) | takes the bass note at each pulse position; held or short |
 | `figuration` | ✅ | `source` (`lh` default), `split: {at, below, above}` or `to` | moves the accompaniment figure to instruments, splitting by register |
 | `pedal` | ✅ | `degrees` (e.g. `[1, 5]`), `octave_of`, `to` | sustained scale degree following the harmony: changes only when the harmony's root is one of `degrees`, otherwise holds |
-| `sustain_chords` | ✅ | `to` (list, top to bottom), `window` | holds chord tones of each harmony window, distributed top-down to instruments |
+| `sustain_chords` | ✅ | `to` (list, top to bottom), `ceiling` (`octave` default, or `melody`) | holds chord tones of each harmony window, distributed top-down, below the melody's octave by default |
 | `tremolo` | 🔜 M6 | `measured` (subdivision) or unmeasured | strings repeat the harmony/figure notes as tremolo |
 | `ostinato` | 🔜 M6 | `pattern` (rhythm), `pitches` (from harmony) | repeated rhythmic figure on the current harmony |
 | `strokes` | 🔜 M6 | `every`, `degrees` (timpani: tonic/dominant) | short strokes on beats |

@@ -9,6 +9,7 @@ import copy
 from dataclasses import dataclass, field
 
 from music21 import pitch as m21pitch
+from music21.common.numberTools import opFrac
 
 
 @dataclass
@@ -39,7 +40,7 @@ def clip(events: list[Event], start: float, end: float) -> list[Event]:
     """Events whose onset lies in [start, end), truncated to end."""
     out = []
     for e in events:
-        if start <= e.offset < end:
-            out.append(Event(e.offset, min(e.dur, end - e.offset),
+        if start <= e.offset < end and end - e.offset > 1e-9:
+            out.append(Event(e.offset, opFrac(min(e.dur, end - e.offset)),
                              tuple(copy.deepcopy(p) for p in e.pitches), dict(e.marks)))
     return out

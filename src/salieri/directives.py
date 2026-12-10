@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from fractions import Fraction
 from pathlib import Path
 
 import yaml
@@ -32,6 +33,7 @@ class Directives:
     key: m21key.Key
     sections: list[Section]
     ensemble: dict[str, InstrumentSpec]
+    notes: list[str] = None     # executor's defaults and flags, copied into the report
 
     @property
     def executable(self) -> bool:
@@ -48,6 +50,14 @@ def _targets(g: dict) -> list[str]:
         return [g["split"]["below"], g["split"]["above"]]
     t = g.get("to", [])
     return [t] if isinstance(t, str) else list(t)
+
+
+def _is_fraction(x) -> bool:
+    try:
+        Fraction(str(x))
+        return isinstance(x, str)
+    except ValueError:
+        return False
 
 
 def _parse_key(text: str) -> m21key.Key:
@@ -72,7 +82,7 @@ def load_directives(path: str | Path) -> Directives:
         for b in (first, last):
             ok = isinstance(b, int) or b is None or b == "TBD" or (
                 isinstance(b, list) and len(b) == 2 and isinstance(b[0], int)
-                and isinstance(b[1], (int, float)))
+                and (isinstance(b[1], (int, float)) or _is_fraction(b[1])))
             if not ok:
                 raise DirectiveError(f"section {i}: bar {b!r} must be an integer, "
                                      f"[bar, beat_offset], null or TBD")
@@ -88,4 +98,5 @@ def load_directives(path: str | Path) -> Directives:
                 if inst not in ens:
                     raise DirectiveError(f"section {i} gesture {j}: unknown instrument {inst!r}")
         sections.append(Section(first, last, s.get("label", ""), list(s.get("gestures", []))))
-    return Directives(doc.get("piece", ""), status, _parse_key(doc["key"]), sections, ens)
+    return Directives(doc.get("piece", ""), status, _parse_key(doc["key"]), sections, ens,
+                      list(doc.get("notes") or []))

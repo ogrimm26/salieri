@@ -41,3 +41,7 @@ entry that supersedes it, not by editing the old one.
 | D21 | 2026-12-10 | Sources: Chopin from Mutopia LilyPond (converted, verified against LilyPond MIDI); Beethoven from the ASAP dataset. See `pieces/SOURCES.md`. | No MusicXML of Op. 9/1 reachable; ASAP has the Pathétique. |
 | D22 | 2026-12-10 | Directive positions may be `[bar, beat_offset]`; gestures accept `fold: true`. | Landmarks fall mid-bar (the reprise's upbeat); octave doublings must fold at range limits. |
 | C4 | 2026-12-10 | **Chopin bar numbering: upbeat = bar 0.** In this numbering the D♭ shift is **bar 5**; C1's "bar 6" came from a secondary source that counts the upbeat as bar 1. *Pending user confirmation in read-back 01.* | Score check during M1. |
+| C5 | 2026-12-10 | Chopin: C4 confirmed — **D♭ shift = bar 5** (supersedes C1's "bar 6"). | Read-back 01. |
+| C6 | 2026-12-10 | Chopin: bar-11 run played by Violin I **an octave lower** (top F6). | Read-back 01. |
+| C7 | 2026-12-10 | Chopin: bassoon pedal **moves to F** under the F⁷ chords of bars 9 and 11. | Read-back 01. |
+| C8 | 2026-12-10 | Chopin round 1 **ends at bar 12**. | Read-back 01. |

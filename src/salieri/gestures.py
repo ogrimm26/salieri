@@ -178,7 +178,10 @@ def sustain_chords(g, start, end, reading, key, ens):
         if not w.pitches:
             continue
         mel = [e.pitches[0].ps for e in melody if e.offset < w.end and e.end > w.start]
-        ceiling = (min(mel) - 1) if mel else 127
+        # CONVENTIONS §3: accompaniment stays out of the lead's octave (default), or just
+        # under the melody with ceiling: melody
+        gap = 1 if g.get("ceiling") == "melody" else 13
+        ceiling = (min(mel) - gap) if mel else 127
         pcs = []
         for p in sorted(w.pitches, key=lambda p: -p.ps):
             if p.pitchClass not in [q.pitchClass for q in pcs]:
@@ -206,7 +209,8 @@ def sustain_chords(g, start, end, reading, key, ens):
             prev_ps = best.ps
             per_inst[inst].append(Event(w.start, min(w.end, end) - w.start, (best,)))
     out = {i: _mark_first(_merge_held(ev), g) for i, ev in per_inst.items()}
-    return out, [f"sustain_chords -> {', '.join(insts)} under the melody: "
+    return out, [f"sustain_chords -> {', '.join(insts)} "
+                 f"{'just under the melody' if g.get('ceiling') == 'melody' else 'below the octave of the melody'}: "
                  + ", ".join(f"{i} {len(e)}" for i, e in out.items())]
 
 

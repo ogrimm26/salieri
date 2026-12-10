@@ -59,7 +59,7 @@ def test_arrangement_gestures(piano_path, directives_path):
             w = next(w for w in r.harmony if w.start <= n.offset < w.end)
             mel = min(e.pitches[0].ps for e in r.lines["melody"]
                       if e.offset < w.end and e.end > w.start)
-            assert n.pitch.ps < mel
+            assert n.pitch.ps < mel - 12           # strictly below the lead's octave
             assert n.pitch.pitchClass in {p.pitchClass for p in w.pitches}
     assert report.range_problems == []
     texts = [t.content for t in _part(score, "Viola").recurse().getElementsByClass("TextExpression")]
@@ -161,3 +161,37 @@ def test_fold_into_range(tmp_path, piano_path):
     assert [n for _, n in cb] == ["B-1", "B-1", "F1", "F1"]
     assert report.range_problems == []
     assert "folded B-0 -> B-1" in report.markdown()
+
+
+def test_fraction_positions(tmp_path, piano_path):
+    p = tmp_path / "d.yaml"
+    p.write_text("piece: x\nstatus: confirmed\nkey: B- minor\nsections:\n"
+                 "  - bars: [[1, '1/3'], [1, '13/3']]\n    gestures:\n"
+                 "      - {type: figuration, source: lh, to: [Viola]}\n")
+    score, _ = arrange(piano_path, load_directives(p))
+    va = _sounding(_part(score, "Viola"))
+    assert va[0][0] == 0.5 and va[-1][0] == 4.0     # quavers from 0.5 up to (not incl.) 13/3
+
+
+def test_melody_holds_over_inner_voice(tmp_path):
+    from music21 import note, stream, meter
+    rh = stream.Part(); lh = stream.Part()
+    m = stream.Measure(number=1); m.append(meter.TimeSignature("4/4"))
+    v1 = stream.Voice(); v1.append(note.Note("A-5", quarterLength=4))
+    v2 = stream.Voice(); v2.append([note.Rest(quarterLength=2), note.Note("D-5"), note.Note("B-4")])
+    m.insert(0, v1); m.insert(0, v2); rh.append(m)
+    ml = stream.Measure(number=1); ml.append(note.Note("D-3", quarterLength=4)); lh.append(ml)
+    r = read_score(stream.Score([rh, lh]))
+    assert [(e.pitches[0].nameWithOctave, e.dur) for e in r.lines["melody"]] == [("A-5", 4.0)]
+
+
+def test_score_trimmed_to_round(tmp_path, piano_path):
+    p = tmp_path / "d.yaml"
+    p.write_text("piece: x\nstatus: confirmed\nkey: B- minor\nsections:\n"
+                 "  - bars: [2, 3]\n    gestures:\n"
+                 "      - {type: line, source: melody, to: [Oboe 1]}\n")
+    score, _ = arrange(piano_path, load_directives(p))
+    nums = [m.number for m in score.parts[0].getElementsByClass("Measure")]
+    assert nums == [2, 3]
+    m2 = score.parts[0].getElementsByClass("Measure")[0]
+    assert m2.getElementsByClass("TimeSignature") and m2.getElementsByClass("KeySignature")

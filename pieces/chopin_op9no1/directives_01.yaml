@@ -1,11 +1,23 @@
 # Interpretation of dictation_01.md, landmarks resolved against source.musicxml.
 # Bar numbering: the upbeat is bar 0 (as in the published analyses; bar 19 = sotto voce).
-# Positions: an integer bar, or [bar, beat_offset] in quarter notes (6/4: beat 4 = 3.0).
-# DRAFT until the user confirms the read-back.
+# Positions: an integer bar, or [bar, beat_offset] in quarter notes (6/4: beat 4 = 3.0;
+# exact fractions as strings, e.g. '1/3'). End positions are exclusive.
+# Confirmed by the user 2026-12-10 (read-back 01: "Okay for all").
 piece: chopin_op9no1
-status: draft
+status: confirmed
 key: B- minor
 ensemble_overrides: {}
+
+notes:
+  - "Default: clarinet in B♭ (flat key, CONVENTIONS §6)."
+  - "Default: strings muted (con sord.) for the nocturne accompaniment; the mute stays on throughout this round."
+  - "Default: contrabass an octave below the cello line, held for the dotted minim; D♭s in bars 5–7 folded up an octave (below low E)."
+  - "Default: the left-hand pattern is split by register — cellos below, violas above; the split point is the median pitch of each section, so it shifts slightly between sections (F3/G3)."
+  - "Default: violins in octaves at the D♭ shift; light winds (clarinets + bassoon 1) hold chord tones below the melody's octave, pp."
+  - "Default: oboe + bassoon an octave below for the G♭-minor descent; bassoon pedal at B♭2/F2, not the lowest B♭1."
+  - "Flag: the bar-11 run an octave lower (as confirmed) now ends on C4 and leaps a ninth to bar 12's D♭5 (a step in the original)."
+  - "Flag: Chopin's dynamics, slurs and pedalling are not in the converted source, so only the dynamics above are marked; grace notes are not orchestrated yet."
+  - "Flag: the 11-note runs display with dotted-sixteenth note values inside the tuplet; durations are exact — a notation cosmetic to fix in MuseScore or in a later round."
 
 sections:
   - bars: [0, 4]
@@ -37,12 +49,26 @@ sections:
       - {type: bass_pulse, every: 3.0, hold: true, octave: -1, fold: true, to: [Contrabass], dynamic: pp}
 
   - bars: [[8, 3.0], 12]
-    label: reprise — melody in the strings from its upbeat (bar 8 beat 4), bassoon pedal B♭/F
+    label: reprise — accompaniment, contrabass, bassoon pedal B♭/F following the harmony
     gestures:
-      - {type: line, source: melody, to: [Violin I], dynamic: p}
       - {type: figuration, source: lh, split: {at: auto, below: Violoncello, above: Viola}, dynamic: pp}
       - {type: bass_pulse, every: 3.0, hold: true, octave: -1, fold: true, to: [Contrabass], dynamic: pp}
       - type: pedal
         to: [Bassoon 2]
-        pitches: {1: B-2, 5: F2}   # default register: soft-sustainable, not the lowest B♭1
+        pitches: {1: B-2, 5: F2}   # moves to F under the F⁷ chords of bars 9 and 11 (confirmed)
         dynamic: pp
+
+  - bars: [[8, 3.0], [11, '1/3']]
+    label: reprise melody in Violin I, from its upbeat
+    gestures:
+      - {type: line, source: melody, to: [Violin I], dynamic: p}
+
+  - bars: [[11, '1/3'], 11]
+    label: bar-11 run, Violin I an octave lower (top note F6; confirmed)
+    gestures:
+      - {type: line, source: melody, to: [Violin I], octave: -1}
+
+  - bars: [12, 12]
+    label: reprise melody continues, Violin I at pitch
+    gestures:
+      - {type: line, source: melody, to: [Violin I]}

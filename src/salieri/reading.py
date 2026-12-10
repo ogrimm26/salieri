@@ -20,6 +20,7 @@ import yaml
 from music21 import chord as m21chord
 from music21 import converter, stream
 from music21.common.numberTools import opFrac
+from fractions import Fraction
 
 from .events import Event
 
@@ -64,7 +65,7 @@ class Reading:
         [bar, offset] both mean that exact point (an end point is exclusive).
         """
         nums = {m.number: m for m in self.measures}
-        bar, off = (pos, None) if isinstance(pos, int) else (int(pos[0]), float(pos[1]))
+        bar, off = (pos, None) if isinstance(pos, int) else (int(pos[0]), opFrac(Fraction(str(pos[1]))))
         if bar not in nums:
             raise KeyError(f"bar {bar} not in score (bars {self.measures[0].number}-"
                            f"{self.measures[-1].number})")
@@ -73,7 +74,7 @@ class Reading:
             return m.start if edge == "start" else m.end
         if not 0 <= off < m.end - m.start + 1e-9:
             raise ValueError(f"offset {off} outside bar {bar}")
-        return m.start + off
+        return opFrac(m.start + off)
 
     def bar_span(self, first, last) -> tuple[float, float]:
         start = self.position(first, "start")
@@ -132,18 +133,29 @@ def _events(part: stream.Stream) -> tuple[list[Event], int]:
 
 
 def _monophonic(events: list[Event], pick) -> list[Event]:
+    """Outer line (pick=max: skyline melody, pick=min: bass).
+
+    A held outer note keeps the line while inner voices move under (or over) it: new onsets
+    that are not beyond the held note are ignored until it ends.
+    """
     by_onset: dict[float, list[Event]] = defaultdict(list)
     for e in events:
         by_onset[e.offset].append(e)
-    onsets = sorted(by_onset)
-    line = []
-    for i, t in enumerate(onsets):
+    beyond = (lambda a, b: a > b) if pick is max else (lambda a, b: a < b)
+    chosen = []                       # [onset, natural end, pitch]
+    for t in sorted(by_onset):
         cands = [(p, e) for e in by_onset[t] for p in e.pitches]
         p, e = pick(cands, key=lambda pe: pe[0].ps)
-        dur = e.dur
-        if i + 1 < len(onsets):
-            dur = min(dur, onsets[i + 1] - t)
-        line.append(Event(t, dur, (copy.deepcopy(p),)))
+        if chosen:
+            prev = chosen[-1]
+            if prev[1] > t + 1e-9 and not beyond(p.ps, prev[2].ps):
+                continue              # held outer note still sounding: keep it
+        chosen.append([t, opFrac(t + e.dur), copy.deepcopy(p)])
+    line = []
+    for i, (t, end, p) in enumerate(chosen):
+        if i + 1 < len(chosen):
+            end = min(end, chosen[i + 1][0])
+        line.append(Event(t, opFrac(end - t), (p,)))
     return line
 
 
@@ -152,7 +164,7 @@ def _harmony(lh_events: list[Event], rh_events: list[Event], start: float, end: 
     wins = []
     t = start
     while t < end - 1e-9:
-        w_end = min(t + window, end)
+        w_end = opFrac(min(t + window, end))
         lh_pcs = {p.pitchClass for e in lh_events
                   if min(e.end, w_end) - max(e.offset, t) > 1e-9 for p in e.pitches}
         source = lh_events if len(lh_pcs) >= 2 else lh_events + rh_events
@@ -185,13 +197,13 @@ def read_score(source, rh: int = 0, lh: int = -1, window: float | None = None) -
     rh_part, lh_part = parts[rh], parts[lh]
     measures = []
     for m in rh_part.getElementsByClass(stream.Measure):
-        start = float(m.getOffsetInHierarchy(rh_part))
-        length = float(m.barDuration.quarterLength - m.paddingLeft - m.paddingRight)
+        start = opFrac(m.getOffsetInHierarchy(rh_part))
+        length = opFrac(m.barDuration.quarterLength - m.paddingLeft - m.paddingRight)
         if m.highestTime > length:      # incomplete/irregular bar: trust contents
-            length = float(m.highestTime)
-        measures.append(MeasureInfo(m.number, start, start + length))
+            length = opFrac(m.highestTime)
+        measures.append(MeasureInfo(m.number, start, opFrac(start + length)))
     ts = rh_part.recurse().getElementsByClass("TimeSignature").first()
-    win = window or (float(ts.beatDuration.quarterLength) if ts else 1.0)
+    win = opFrac(window or (ts.beatDuration.quarterLength if ts else 1.0))
     rh_ev, g1 = _events(rh_part)
     lh_ev, g2 = _events(lh_part)
     notes = []
