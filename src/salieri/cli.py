@@ -26,6 +26,10 @@ def main(argv=None):
     a.add_argument("--no-render", action="store_true")
     v = sub.add_parser("render", help="render MusicXML pages to PNG")
     v.add_argument("musicxml")
+    df = sub.add_parser("diff", help="bar-by-bar changes between two score versions")
+    df.add_argument("old")
+    df.add_argument("new")
+    df.add_argument("-o", "--out", help="write the summary (markdown) here")
     args = ap.parse_args(argv)
 
     if args.cmd == "read":
@@ -47,6 +51,14 @@ def main(argv=None):
     elif args.cmd == "render":
         for p in render_pages(args.musicxml):
             print(f"wrote {p}")
+    elif args.cmd == "diff":
+        from .diff import diff_scores
+        text = diff_scores(args.old, args.new).markdown()
+        if args.out:
+            Path(args.out).write_text(text, "utf-8")
+            print(f"wrote {args.out}")
+        else:
+            print(text)
 
 
 if __name__ == "__main__":

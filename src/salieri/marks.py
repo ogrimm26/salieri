@@ -57,6 +57,7 @@ class Marks:
     slurs: list[Span] = field(default_factory=list)
     pedal: list[Span] = field(default_factory=list)
     texts: list[Text] = field(default_factory=list)
+    bars: list = field(default_factory=list)          # [(bar number, start offset)]
 
     def level_at(self, t, staff: str | None = None, default: str = "p") -> str:
         """The lasting dynamic level in force at offset t (latest marking at or before t)."""
@@ -91,11 +92,49 @@ def read_marks(path: str | Path) -> Marks:
 
     Both one-part-two-staves files and two-part files are understood.
     """
-    root = ET.parse(str(path)).getroot()
-    parts = [p for p in root if _local(p.tag) == "part"]
+    parts = _parse(path)
     marks = Marks()
-    for pi, part in enumerate(parts):
-        default_staff = "rh" if pi == 0 else "lh"
+    for pi, (_, _, mk) in enumerate(parts):
+        staff = "rh" if pi == 0 else "lh"
+        for x in mk.dynamics + mk.texts + mk.hairpins + mk.slurs + mk.pedal:
+            if x.staff in ("1", "2"):
+                x.staff = "rh" if x.staff == "1" else "lh"
+            elif x.staff == "":
+                x.staff = staff
+        marks.dynamics += mk.dynamics
+        marks.texts += mk.texts
+        marks.hairpins += mk.hairpins
+        marks.slurs += mk.slurs
+        marks.pedal += mk.pedal
+    _sort(marks)
+    return marks
+
+
+def read_part_marks(path: str | Path) -> dict[str, Marks]:
+    """Markings of every part of a MusicXML score, keyed by part name (orchestral scores)."""
+    return {name: mk for _, name, mk in _parse(path)}
+
+
+def _sort(marks: Marks):
+    for lst in (marks.dynamics, marks.texts):
+        lst.sort(key=lambda x: x.offset)
+    for lst in (marks.hairpins, marks.slurs, marks.pedal):
+        lst.sort(key=lambda x: (x.start, x.end))
+
+
+def _parse(path) -> list[tuple[str, str, Marks]]:
+    """(part id, part name, markings) per part; staff is the <staff> number or ''."""
+    root = ET.parse(str(path)).getroot()
+    names = {}
+    for sp in root.iter():
+        if _local(sp.tag) == "score-part":
+            pn = next((c for c in sp if _local(c.tag) == "part-name"), None)
+            names[sp.get("id")] = (pn.text or "").strip() if pn is not None else sp.get("id")
+    parts = [p for p in root if _local(p.tag) == "part"]
+    out = []
+    for part in parts:
+        marks = Marks()
+        default_staff = ""
         divisions = 1
         m_start = Fraction(0)
         open_wedge: dict[str, tuple] = {}
@@ -104,6 +143,8 @@ def read_marks(path: str | Path) -> Marks:
         for meas in part:
             if _local(meas.tag) != "measure":
                 continue
+            num = meas.get("number", "")
+            marks.bars.append((int(num) if num.lstrip("-").isdigit() else num, m_start))
             cur = Fraction(0)
             longest = Fraction(0)
             last_onset = Fraction(0)
@@ -125,7 +166,7 @@ def read_marks(path: str | Path) -> Marks:
                         Fraction(int(el.find("duration").text), divisions)
                     onset = last_onset if is_chord else cur
                     st_el = el.find("staff")
-                    staff = default_staff if st_el is None else ("rh" if st_el.text == "1" else "lh")
+                    staff = default_staff if st_el is None else st_el.text.strip()
                     for sl in el.iter():
                         if _local(sl.tag) != "slur":
                             continue
@@ -143,7 +184,7 @@ def read_marks(path: str | Path) -> Marks:
                     off = el.find("offset")
                     at = m_start + cur + (Fraction(int(off.text), divisions) if off is not None else 0)
                     st_el = el.find("staff")
-                    staff = default_staff if st_el is None else ("rh" if st_el.text == "1" else "lh")
+                    staff = default_staff if st_el is None else st_el.text.strip()
                     for dt in el.findall("direction-type"):
                         for item in dt:
                             it = _local(item.tag)
@@ -170,8 +211,6 @@ def read_marks(path: str | Path) -> Marks:
                                 if typ in ("start", "change"):
                                     open_pedal[n] = (at,)
             m_start += longest
-    for lst in (marks.dynamics, marks.texts):
-        lst.sort(key=lambda x: x.offset)
-    for lst in (marks.hairpins, marks.slurs, marks.pedal):
-        lst.sort(key=lambda x: (x.start, x.end))
-    return marks
+        _sort(marks)
+        out.append((part.get("id"), names.get(part.get("id"), part.get("id")), marks))
+    return out

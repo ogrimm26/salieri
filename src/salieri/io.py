@@ -4,7 +4,11 @@ from __future__ import annotations
 import copy
 from pathlib import Path
 
-from music21 import converter, stream
+from music21 import converter, defaults, stream
+
+# MusicXML durations are integers of 1/divisions quarter; music21's default (10080) cannot hold
+# 11- or 13-note tuplets (Chopin) exactly, so widen it for everything written here.
+DIVISIONS = 10080 * 11 * 13
 
 
 def load_score(path: str | Path) -> stream.Score:
@@ -40,5 +44,9 @@ def write_outputs(score: stream.Score, stem: str | Path) -> dict[str, Path]:
     mid = stem.with_suffix(".mid")
     xml = stem.with_suffix(".musicxml")
     score.write("midi", fp=str(mid))
-    to_written(score).write("musicxml", fp=str(xml))
+    old, defaults.divisionsPerQuarter = defaults.divisionsPerQuarter, DIVISIONS
+    try:
+        to_written(score).write("musicxml", fp=str(xml))
+    finally:
+        defaults.divisionsPerQuarter = old
     return {"musicxml": xml, "midi": mid}

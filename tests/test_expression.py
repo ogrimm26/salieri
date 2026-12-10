@@ -139,3 +139,18 @@ def test_chopin_marks_match_lilypond():
                         str(CHOPIN / "source.musicxml")], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     assert r.stdout.strip().endswith("OK")
+
+
+def test_diff_finds_expression_only(marked_path, piano_path, directives_path, tmp_path):
+    from salieri.diff import diff_scores
+    from salieri.io import DIVISIONS, write_outputs
+    d = load_directives(directives_path)
+    a = write_outputs(arrange(piano_path, d)[0], tmp_path / "a")["musicxml"]
+    b = write_outputs(arrange(marked_path, d)[0], tmp_path / "b")["musicxml"]
+    assert f"<divisions>{DIVISIONS}</divisions>" in b.read_text()
+    diff = diff_scores(a, b)
+    assert all("notes" not in cats for parts in diff.changes.values() for cats in parts.values())
+    assert diff.count("Clarinet in B♭ 1", "hairpins") == (0, 2)
+    assert diff.count("Violin I", "dynamics") == (1, 2)       # p -> fz + p
+    assert 1 in diff.bars and diff.groups()[0][0] == 1
+    assert not diff_scores(b, b).changes

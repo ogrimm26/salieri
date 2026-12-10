@@ -5,7 +5,7 @@
 > human supplies the musical ideas and the AI executes them as a musically intelligent
 > orchestrator.
 
-Status: **M2 (first real round) — v01 delivered, awaiting feedback** — see [Milestones](#milestones). Settled choices live in
+Status: **M2 done; v02 (Chopin's markings) delivered; M3 (previews) in progress** — see [Milestones](#milestones). Settled choices live in
 [`docs/DECISIONS.md`](docs/DECISIONS.md); this file is the plan.
 
 ---
@@ -157,7 +157,7 @@ No dates: this is a passion project. Each milestone ends in something you can op
 
 - **M0 — Scaffold** ✅ repo, docs, conventions, gesture spec, core package with tests.
 - **M1 — Test case 1 in** ✅ Chopin MusicXML supplied; bar numbers verified; `reading.yaml` reviewed and corrected.
-- **M2 — First real round** (v01 delivered): directives for Chopin confirmed and executed; v01 score + report; your feedback.
+- **M2 — First real round** ✅ directives for Chopin confirmed and executed; v01 score + report; v02 with Chopin's own markings driving each part's expression.
 - **M3 — Previews**: SFZ audio rendering in the workspace; short-score / changed-bars views for phone.
 - **M4 — Round-trip**: re-ingest your edited MusicXML, diff against vNN, keep your edits in later rounds.
 - **M5 — Conversation protocol**: dictation → read-back → directives formalised; packaged as a skill.
